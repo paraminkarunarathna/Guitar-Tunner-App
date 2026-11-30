@@ -220,6 +220,16 @@ export const ARTICLES: ArticleMeta[] = [
     datePublished: "2026-09-02",
     dateModified: "2026-09-02",
   },
+  {
+    slug: "most-searched-guitar-songs",
+    title: "The Most Searched Guitar Songs (and Their Chords)",
+    description:
+      "What search data says about the songs people most want to play — and how few open chords they need.",
+    category: "Playing & Practice",
+    readingTime: 7,
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+  },
 ];
 
 export const ARTICLE_CATEGORIES: {

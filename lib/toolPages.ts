@@ -27,6 +27,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Two intervals, two chord types and a fretboard note — the same five for everyone today, one try each. Keep a streak and share your score.",
   },
   {
+    href: "/easy-guitar-songs",
+    label: "Easy Song Finder",
+    tagline: "Songs you can play now",
+    blurb:
+      "Tick the chords you know and see every easy song you can play right now — and the one chord that would unlock the most new songs.",
+  },
+  {
     href: "/perfect-pitch-test",
     label: "Perfect Pitch Test",
     tagline: "Can you name the note?",

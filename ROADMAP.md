@@ -1187,3 +1187,39 @@ and "rhythm test" searches. English only for now.
   2 % rushing), Playwright with a fake-mic WAV (A2 then C5 → "A2–C5,
   Baritone", beats a friend's E2–C4), keyboard-tapped rhythm run, share
   card, hub, progress, Spanish hub omits English-only tests, no errors.
+
+## Step 32 — Easy song finder and "most searched songs" article  ✅ DONE (2026-12-01)
+
+Chosen from search data rather than guesswork. Google Trends is not
+reachable from the build environment, so the evidence is published search
+studies:
+
+- A Wood And Fire Studio survey of 271 songs (reported by MusicRadar and
+  Guitar World): Hallelujah ~163k chord searches/month, Perfect ~147k, Wish
+  You Were Here ~136k; Seven Nation Army tops riff searches.
+- A 2026 Wiingy study of US heartbreak-song guitar searches: Wonderwall is
+  the most searched; 73% of searches are for songs learnable in one evening.
+- "beginner guitar" ~90k US searches/month (2025 seller data).
+
+The pattern: people search for specific, simple songs. So:
+
+| Route | What it does |
+|---|---|
+| `/easy-guitar-songs` | Tick the chords you know (or a starter set) → every song you can play now, with capo, level, chord links and a ▶ preview that strums the changes (capo-transposed). "Learn one chord, unlock more songs" ranks the missing chord that unlocks most. Picks saved (`gtp-known-chords`) and shareable (`?chords=G,C,D`). Full 41-song list server-rendered in 3-chord / 4-chord / next-step tables + ItemList JSON-LD. |
+| `/articles/most-searched-guitar-songs` | The studies' findings, with sources linked, each song's chords linked to the chord library, and the finder. |
+
+- `lib/easySongs.ts`: chord names only (no lyrics/tab), the common beginner
+  chart's capo, `simplified` where a fancy voicing is swapped for a plain
+  one. `validateSongs()` checks every chord exists in the chord library
+  (0 failures). Claims on the page were checked against the data: G C D Em
+  Am plays 22 of 41 songs (54%); with G C D, Em unlocks 13 more.
+- Verified: `tsc`, build, `audit:seo` (388 pages, 0 issues), `audit:links`
+  (0 orphans), Playwright at 390 px (5 → 18 songs on adding Em, starter
+  sets, preview audio, share link, reload memory, URL picks, article links,
+  articles index), no console errors.
+
+### Not done
+
+- English only. The song list is a starting set of 41; adding songs is a
+  data-only change in `lib/easySongs.ts`.
+- After deploy: `npm run indexnow -- --since 2026-12-01`.
