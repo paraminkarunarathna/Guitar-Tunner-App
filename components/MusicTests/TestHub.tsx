@@ -2,16 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Ear, Music, Trophy, Waves } from "lucide-react";
+import { Activity, ArrowRight, Ear, Mic, Music, Trophy, Waves } from "lucide-react";
 import type { Locale } from "@/lib/i18n/tuner";
 import { TESTS_UI } from "@/lib/i18n/tools/testsUi";
 import { fmt } from "@/lib/i18n/tools/ui";
-import { MUSIC_TEST_IDS, TEST_PATHS, loadResults, testName, verdictFor, type MusicTestId, type TestResults } from "@/lib/musicTests";
+import { MUSIC_TESTS, TEST_PATHS, loadResults, testName, testQuestion, testsFor, verdictFor, type MusicTestId, type TestResults } from "@/lib/musicTests";
 
 const ICONS: Record<MusicTestId, typeof Ear> = {
   "perfect-pitch": Music,
   "tone-deaf": Waves,
   "hearing-age": Ear,
+  "vocal-range": Mic,
+  rhythm: Activity,
+};
+
+/** Card text for the tests that are English only. */
+const EN_BLURBS: Partial<Record<MusicTestId, string>> = {
+  "vocal-range": "Sing your lowest and highest notes into the mic. See your range, how many octaves it spans, and the voice type it fits.",
+  rhythm: "Tap along with a click — then it stops. How close to the beat can you stay on your own, in milliseconds?",
 };
 
 /** The three tests as cards, each with the visitor's best score once they
@@ -22,8 +30,8 @@ export function TestHub({ locale = "en" }: { locale?: Locale }) {
   useEffect(() => setResults(loadResults()), []);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 grid gap-4 md:grid-cols-3">
-      {MUSIC_TEST_IDS.map((id) => {
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {testsFor(locale).map((id) => {
         const Icon = ICONS[id];
         const best = results[id];
         return (
@@ -34,8 +42,8 @@ export function TestHub({ locale = "en" }: { locale?: Locale }) {
           >
             <Icon className="h-8 w-8 text-brass mb-4" />
             <h2 className="text-xl font-bold text-ink group-hover:text-brass-hover transition-colors">{testName(id, locale)}</h2>
-            <p className="mt-1 text-sm font-semibold text-ink-muted">{ui.questions[id]}</p>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{ui.hubBlurbs[id]}</p>
+            <p className="mt-1 text-sm font-semibold text-ink-muted">{testQuestion(id, locale)}</p>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{MUSIC_TESTS[id].translated ? ui.hubBlurbs[id as keyof typeof ui.hubBlurbs] : EN_BLURBS[id]}</p>
             <p className="mt-4 min-h-[1.25rem] text-sm text-ink-muted">
               {best ? (
                 <span className="inline-flex items-center gap-1.5">

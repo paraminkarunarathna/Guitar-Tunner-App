@@ -5,7 +5,8 @@ import { Swords } from "lucide-react";
 import { TESTS_UI } from "@/lib/i18n/tools/testsUi";
 import { fmt } from "@/lib/i18n/tools/ui";
 import {
-  MUSIC_TEST_IDS,
+  testsFor,
+  testQuestion,
   TEST_PATHS,
   brag,
   challengePath,
@@ -34,7 +35,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const ui = TESTS_UI[locale];
   const title = result ? `${brag(result.id, result.score, locale)} — ${ui.canYouBeatIt}` : ui.shareBadTitle;
   const description = result
-    ? fmt(ui.shareMetaDesc, { question: ui.questions[result.id], test: testName(result.id, locale) })
+    ? fmt(ui.shareMetaDesc, { question: testQuestion(result.id, locale), test: testName(result.id, locale) })
     : ui.shareBadBody;
   const image = result ? `/share/test/image?${shareQuery(result.id, result.score, locale)}` : "/share/test/image";
   return {
@@ -85,7 +86,7 @@ export default async function SharedTestPage({ searchParams }: Props) {
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4">{friendLine(id, score, locale)}</h1>
         <p className="text-ink-muted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-          {rich(fmt(ui.shareBody, { tier: tierInSentence(v.tier, locale), question: ui.questions[id] }))}
+          {rich(fmt(ui.shareBody, { tier: tierInSentence(v.tier, locale), question: testQuestion(id, locale) }))}
         </p>
 
         {/* eslint-disable-next-line @next/next/no-img-element -- generated PNG, already the right size */}
@@ -104,7 +105,7 @@ export default async function SharedTestPage({ searchParams }: Props) {
           >
             {fmt(ui.shareTake, { test: locale === "de" ? name : name.toLowerCase() })}
           </Link>
-          {MUSIC_TEST_IDS.filter((other) => other !== id).map((other) => (
+          {testsFor(locale).filter((other) => other !== id).map((other) => (
             <Link
               key={other}
               href={TEST_PATHS[other][locale]}

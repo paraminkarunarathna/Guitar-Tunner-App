@@ -1,7 +1,7 @@
 /** Share cards for the music tests: one per test page, one for the hub, and
  *  one drawn from a shared result's numbers. */
 
-import { NoteChips, OG_COLORS as C, renderOgCard } from "@/lib/og/card";
+import { NoteChips, OG_COLORS as C, Words, renderOgCard } from "@/lib/og/card";
 import { MUSIC_TESTS, brag, hearingAge, testName, verdictFor, type MusicTestId } from "@/lib/musicTests";
 import type { Locale } from "@/lib/i18n/tuner";
 import { TESTS_UI } from "@/lib/i18n/tools/testsUi";
@@ -9,10 +9,14 @@ import { fmt } from "@/lib/i18n/tools/ui";
 
 /** A big score over a short label and a level bar. */
 function ScoreVisual({ score, label, level }: { score: string; label: string; level: number }) {
-  const size = score.length > 7 ? 92 : score.length > 5 ? 112 : 140;
+  // Sized to the string so a range like F♯2–C♯5 stays on one line.
+  const size = score.length > 6 ? 76 : score.length > 4 ? 96 : 140;
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 360 }}>
-      <div style={{ display: "flex", fontSize: size, fontWeight: 700, color: C.ink, lineHeight: 1 }}>{score}</div>
+      <div style={{ display: "flex" }}>
+        {/* Words draws ♯ as SVG; the fonts have no glyph for it. */}
+        <Words text={score.replace(/ /g, "\u00a0")} size={size} lineHeight={1} />
+      </div>
       <div
         style={{
           display: "flex",
@@ -49,6 +53,16 @@ const PAGE_CARDS: Record<MusicTestId, { title: string; subtitle: string; visual:
     title: "How old are your ears?",
     subtitle: "Tones from 8 to 20 kHz. Find the highest you can hear and your hearing age.",
     visual: { score: "? kHz", label: "Your limit", level: 0.5 },
+  },
+  "vocal-range": {
+    title: "What is your vocal range?",
+    subtitle: "Sing your lowest and highest notes. See your range in notes and octaves, and your voice type.",
+    visual: { score: "G2–C5", label: "Your range", level: 0.6 },
+  },
+  rhythm: {
+    title: "Can you keep the beat without a click?",
+    subtitle: "Tap along, then the click stops. Your timing, measured in milliseconds.",
+    visual: { score: "? ms", label: "Your timing", level: 0.5 },
   },
 };
 

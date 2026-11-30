@@ -10,7 +10,10 @@ import { LOCALES, type Locale } from './i18n/tuner';
 import { TESTS_UI } from './i18n/tools/testsUi';
 import { fmt } from './i18n/tools/ui';
 
-export type MusicTestId = 'perfect-pitch' | 'tone-deaf' | 'hearing-age';
+export type MusicTestId = 'perfect-pitch' | 'tone-deaf' | 'hearing-age' | 'vocal-range' | 'rhythm';
+
+/** The tests that have translated pages and interface text. */
+export type TranslatedTestId = 'perfect-pitch' | 'tone-deaf' | 'hearing-age';
 
 export interface MusicTestDef {
   id: MusicTestId;
@@ -25,6 +28,13 @@ export interface MusicTestDef {
   max: number;
   /** Which way is better, for "beat your friend". */
   higherIsBetter: boolean;
+  /** Bigger is better. Scores of different shapes (a vocal range is two
+   *  notes packed into one number) compare through this. */
+  rank: (score: number) => number;
+  /** A valid score, or null; clamps what can be clamped. */
+  normalize: (raw: number) => number | null;
+  /** Has pages and interface text in es/pt/fr/de. */
+  translated: boolean;
   /** Practice-log activity id, so a test counts toward the day's streak. */
   activity: string;
 }
@@ -46,6 +56,9 @@ export const MUSIC_TESTS: Record<MusicTestId, MusicTestDef> = {
     min: 0,
     max: PERFECT_PITCH_ROUNDS,
     higherIsBetter: true,
+    rank: (s) => s,
+    normalize: (n) => clamp(n, 0, PERFECT_PITCH_ROUNDS),
+    translated: true,
     activity: 'perfect-pitch-test',
   },
   'tone-deaf': {
@@ -57,6 +70,9 @@ export const MUSIC_TESTS: Record<MusicTestId, MusicTestDef> = {
     min: 1,
     max: 300,
     higherIsBetter: false,
+    rank: (s) => -s,
+    normalize: (n) => clamp(n, 1, 300),
+    translated: true,
     activity: 'tone-deaf-test',
   },
   'hearing-age': {
@@ -68,9 +84,51 @@ export const MUSIC_TESTS: Record<MusicTestId, MusicTestDef> = {
     min: 0,
     max: 20000,
     higherIsBetter: true,
+    rank: (s) => s,
+    normalize: (n) => clamp(n, 0, 20000),
+    translated: true,
     activity: 'hearing-age-test',
   },
+  'vocal-range': {
+    id: 'vocal-range',
+    href: '/vocal-range-test',
+    name: 'Vocal Range Test',
+    question: 'What is your vocal range?',
+    unit: 'semitones',
+    min: 0,
+    max: 9999,
+    higherIsBetter: true,
+    // A wider range wins; the notes themselves are not better or worse.
+    rank: (s) => unpackRange(s)?.span ?? 0,
+    normalize: (n) => (unpackRange(n) ? n : null),
+    translated: false,
+    activity: 'vocal-range-test',
+  },
+  rhythm: {
+    id: 'rhythm',
+    href: '/rhythm-test',
+    name: 'Rhythm Test',
+    question: 'Can you keep the beat when the click stops?',
+    unit: 'ms',
+    min: 1,
+    max: 400,
+    higherIsBetter: false,
+    rank: (s) => -s,
+    normalize: (n) => clamp(n, 1, 400),
+    translated: false,
+    activity: 'rhythm-test',
+  },
 };
+
+/** The tests to offer on a page in `locale`: all of them in English, only
+ *  the translated ones elsewhere, so a Spanish page never links into an
+ *  English-only test as if it were Spanish. */
+export const testsFor = (locale: Locale) =>
+  (Object.keys(MUSIC_TESTS) as MusicTestId[]).filter((id) => locale === 'en' || MUSIC_TESTS[id].translated);
+
+/** Text for a test in a language, falling back to English for the tests
+ *  that are not translated. */
+const textLocale = (id: MusicTestId, locale: Locale): Locale => (MUSIC_TESTS[id].translated ? locale : 'en');
 
 export const MUSIC_TEST_IDS = Object.keys(MUSIC_TESTS) as MusicTestId[];
 
@@ -157,34 +215,47 @@ export function hearingVerdict(hz: number, locale: Locale = 'en'): Verdict {
 }
 
 export function verdictFor(id: MusicTestId, score: number, locale: Locale = 'en'): Verdict {
+  if (id === 'vocal-range') return vocalRangeVerdict(score);
+  if (id === 'rhythm') return rhythmVerdict(score);
   if (id === 'perfect-pitch') return perfectPitchVerdict(score, locale);
   if (id === 'tone-deaf') return toneDeafVerdict(score, locale);
   return hearingVerdict(score, locale);
 }
 
 /** The test's name in a language. */
-export const testName = (id: MusicTestId, locale: Locale = 'en') => TESTS_UI[locale].names[id];
+export const testName = (id: MusicTestId, locale: Locale = 'en') =>
+  MUSIC_TESTS[id].translated ? TESTS_UI[locale].names[id as TranslatedTestId] : MUSIC_TESTS[id].name;
+
+export const testQuestion = (id: MusicTestId, locale: Locale = 'en') =>
+  MUSIC_TESTS[id].translated ? TESTS_UI[locale].questions[id as TranslatedTestId] : MUSIC_TESTS[id].question;
 
 /** First-person headline for a share: "I scored 9/12 on the perfect pitch test". */
 export function brag(id: MusicTestId, score: number, locale: Locale = 'en'): string {
+  if (id === 'vocal-range') {
+    const v = vocalRangeVerdict(score);
+    return `My vocal range is ${v.score} — ${v.tier.toLowerCase()}`;
+  }
+  if (id === 'rhythm') return `My timing is off by just ${rhythmVerdict(score).score} without a click`;
   const ui = TESTS_UI[locale];
   const v = verdictFor(id, score, locale);
   if (id === 'hearing-age' && score < 8000) return ui.brag.hearingNone;
-  return fmt(ui.brag[id], { score: v.score, tier: tierInSentence(v.tier, locale) });
+  return fmt(ui.brag[id as TranslatedTestId], { score: v.score, tier: tierInSentence(v.tier, locale) });
 }
 
 /** Third-person version for the landing page a share opens on. */
 export function friendLine(id: MusicTestId, score: number, locale: Locale = 'en'): string {
+  if (id === 'vocal-range') return `Your friend's vocal range is ${vocalRangeVerdict(score).score}`;
+  if (id === 'rhythm') return `Your friend kept the beat to within ${rhythmVerdict(score).score}`;
   const ui = TESTS_UI[locale];
   if (id === 'hearing-age' && score < 8000) return ui.friend.hearingNone;
-  return fmt(ui.friend[id], { score: verdictFor(id, score, locale).score });
+  return fmt(ui.friend[id as TranslatedTestId], { score: verdictFor(id, score, locale).score });
 }
 
 /** +1 when `mine` beats `theirs`, -1 when it loses, 0 for a tie. */
 export function compareScores(id: MusicTestId, mine: number, theirs: number): -1 | 0 | 1 {
-  if (mine === theirs) return 0;
-  const better = MUSIC_TESTS[id].higherIsBetter ? mine > theirs : mine < theirs;
-  return better ? 1 : -1;
+  const a = MUSIC_TESTS[id].rank(mine);
+  const b = MUSIC_TESTS[id].rank(theirs);
+  return a === b ? 0 : a > b ? 1 : -1;
 }
 
 export function isBetter(id: MusicTestId, a: number, b: number | null | undefined) {
@@ -202,8 +273,7 @@ function clamp(value: number, min: number, max: number) {
 export function parseScore(id: MusicTestId, raw: string | string[] | null | undefined): number | null {
   const n = Number.parseInt(Array.isArray(raw) ? raw[0] : raw ?? '', 10);
   if (!Number.isFinite(n)) return null;
-  const { min, max } = MUSIC_TESTS[id];
-  return clamp(n, min, max);
+  return MUSIC_TESTS[id].normalize(n);
 }
 
 /** The language a share link was made in (`l=`), English when absent. */
@@ -217,7 +287,7 @@ export function parseShareParams(get: (key: string) => string | string[] | null 
   const id = Array.isArray(raw) ? raw[0] : raw;
   if (!isMusicTestId(id)) return null;
   const score = parseScore(id, get('s'));
-  return score === null ? null : { id, score, locale: parseLocale(get('l')) };
+  return score === null ? null : { id, score, locale: textLocale(id, parseLocale(get('l'))) };
 }
 
 /** Each test's page — and the hub's — in every language. The translated
@@ -245,6 +315,9 @@ export const TEST_PATHS: Record<MusicTestId | 'hub', Record<Locale, string>> = {
     fr: '/fr/test-age-auditif',
     de: '/de/hoeralter-test',
   },
+  // English only for now: every language points at the English page.
+  'vocal-range': { en: '/vocal-range-test', es: '/vocal-range-test', pt: '/vocal-range-test', fr: '/vocal-range-test', de: '/vocal-range-test' },
+  rhythm: { en: '/rhythm-test', es: '/rhythm-test', pt: '/rhythm-test', fr: '/rhythm-test', de: '/rhythm-test' },
   hub: {
     en: '/music-tests',
     es: '/es/tests-musicales',
@@ -254,8 +327,10 @@ export const TEST_PATHS: Record<MusicTestId | 'hub', Record<Locale, string>> = {
   },
 };
 
-export const shareQuery = (id: MusicTestId, score: number, locale: Locale = 'en') =>
-  `t=${id}&s=${score}${locale === 'en' ? '' : `&l=${locale}`}`;
+export const shareQuery = (id: MusicTestId, score: number, locale: Locale = 'en') => {
+  const l = textLocale(id, locale);
+  return `t=${id}&s=${score}${l === 'en' ? '' : `&l=${l}`}`;
+};
 export const sharePath = (id: MusicTestId, score: number, locale: Locale = 'en') =>
   `/share/test?${shareQuery(id, score, locale)}`;
 export const challengePath = (id: MusicTestId, score: number, locale: Locale = 'en') =>
@@ -281,10 +356,12 @@ export function sanitizeResults(value: unknown): TestResults {
   for (const id of MUSIC_TEST_IDS) {
     const rec = (value as Record<string, Partial<TestRecord>>)[id];
     if (!rec || typeof rec.best !== 'number') continue;
-    const { min, max } = MUSIC_TESTS[id];
+    const norm = MUSIC_TESTS[id].normalize;
+    const best = norm(rec.best);
+    if (best === null) continue;
     out[id] = {
-      best: clamp(rec.best, min, max),
-      last: clamp(typeof rec.last === 'number' ? rec.last : rec.best, min, max),
+      best,
+      last: norm(typeof rec.last === 'number' ? rec.last : rec.best) ?? best,
       plays: Math.max(1, Math.round(Number(rec.plays) || 1)),
       on: typeof rec.on === 'string' ? rec.on : '',
     };
@@ -422,4 +499,153 @@ export function staircaseThreshold(s: Staircase): number {
   const tail = s.reversals.slice(-6);
   const value = tail.length >= 2 ? Math.exp(tail.reduce((sum, c) => sum + Math.log(c), 0) / tail.length) : s.cents;
   return Math.min(300, Math.max(1, Math.round(value)));
+}
+
+// ── Vocal range ─────────────────────────────────────────────────────────────
+
+/** Notes a singer could plausibly produce: C1 to C7. */
+const VOICE_MIN = 24;
+const VOICE_MAX = 96;
+
+/** A range travels as one number, low × 100 + high (MIDI notes), so it fits
+ *  the same `?s=` share links as every other test. 4572 = A2–C5. */
+export const packRange = (low: number, high: number) => Math.round(low) * 100 + Math.round(high);
+
+export function unpackRange(score: number): { low: number; high: number; span: number } | null {
+  if (!Number.isInteger(score)) return null;
+  const low = Math.floor(score / 100);
+  const high = score % 100;
+  if (low < VOICE_MIN || high > VOICE_MAX || high - low < 3) return null;
+  return { low, high, span: high - low };
+}
+
+const SHARP_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+export const midiName = (midi: number) => `${SHARP_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+
+/** Typical classical ranges (MIDI). Real voice types also depend on where the
+ *  voice sits comfortably and its colour; the copy says so. */
+export const VOICE_TYPES = [
+  { name: 'Bass', low: 40, high: 64 },
+  { name: 'Baritone', low: 45, high: 69 },
+  { name: 'Tenor', low: 48, high: 72 },
+  { name: 'Alto', low: 53, high: 77 },
+  { name: 'Mezzo-soprano', low: 57, high: 81 },
+  { name: 'Soprano', low: 60, high: 84 },
+];
+
+/** The voice type whose range the singer's overlaps most, ties broken by
+ *  how close the middles are. */
+export function voiceTypeFor(low: number, high: number) {
+  const mid = (low + high) / 2;
+  return [...VOICE_TYPES].sort((a, b) => {
+    const overlap = (t: typeof a) => Math.max(0, Math.min(high, t.high) - Math.max(low, t.low));
+    return overlap(b) - overlap(a) || Math.abs((a.low + a.high) / 2 - mid) - Math.abs((b.low + b.high) / 2 - mid);
+  })[0];
+}
+
+export function spanPhrase(span: number) {
+  const oct = Math.floor(span / 12);
+  const rem = span % 12;
+  const parts = [];
+  if (oct) parts.push(`${oct} octave${oct === 1 ? '' : 's'}`);
+  if (rem) parts.push(`${rem} semitone${rem === 1 ? '' : 's'}`);
+  return parts.join(' and ') || '0 semitones';
+}
+
+export function vocalRangeVerdict(score: number): Verdict {
+  const r = unpackRange(score);
+  if (!r) return { score: '—', tier: 'No range yet', detail: 'Sing a low note and a high note to find your range.', level: 0 };
+  const type = voiceTypeFor(r.low, r.high);
+  const breadth =
+    r.span >= 36
+      ? 'Three octaves or more is rare, even among trained singers.'
+      : r.span >= 24
+        ? 'Two octaves or more is a wide range — about what trained singers work with.'
+        : r.span >= 17
+          ? 'About an octave and a half is typical for an untrained adult voice.'
+          : 'A narrow range so far. Most voices gain several notes with warm-ups and practice.';
+  return {
+    score: `${midiName(r.low)}–${midiName(r.high)}`,
+    tier: type.name,
+    detail: `${spanPhrase(r.span)} (${r.span} semitones). Your range overlaps most with the ${type.name.toLowerCase()} range, ${midiName(type.low)}–${midiName(type.high)}. ${breadth}`,
+    level: Math.min(1, r.span / 36),
+  };
+}
+
+// ── Rhythm ──────────────────────────────────────────────────────────────────
+
+/** Beats with the click, of which the first `RHYTHM_COUNT_IN` are a count-in
+ *  and the rest are tapped along; then the click stops for `RHYTHM_SILENT`. */
+export const RHYTHM_CLICKS = 8;
+export const RHYTHM_COUNT_IN = 4;
+export const RHYTHM_SILENT = 8;
+
+export const RHYTHM_BANDS = [12, 22, 35, 55, 85];
+const RHYTHM_TEXT = [
+  { tier: 'Human metronome', detail: 'Your taps barely strayed from the beat with nothing to follow. That is studio-drummer territory.' },
+  { tier: 'Rock-solid timing', detail: 'Better than most musicians manage without a click. A band could lock onto you.' },
+  { tier: 'Tight', detail: 'A dependable internal pulse. Small wobbles, but nothing a listener would notice.' },
+  { tier: 'Steady', detail: 'You held the tempo with some drift. Practising with a metronome that drops out now and then sharpens this fast.' },
+  { tier: 'Wandering', detail: 'The beat slipped once the click stopped — very common. Counting out loud and tapping your foot both help.' },
+  { tier: 'Lost the pulse', detail: 'The silent bars were hard to hold. Try again and count “1 2 3 4” under your breath as the click fades.' },
+];
+
+export function rhythmVerdict(ms: number): Verdict {
+  const m = clamp(ms, 1, 400);
+  const band = RHYTHM_BANDS.findIndex((edge) => m <= edge);
+  return {
+    score: `${m} ms`,
+    level: Math.max(0, 1 - Math.log(m) / Math.log(250)),
+    ...RHYTHM_TEXT[band < 0 ? RHYTHM_BANDS.length : band],
+  };
+}
+
+export interface RhythmAnalysis {
+  /** Mean absolute error in the silent bars, ms — the score. */
+  errorMs: number;
+  /** Tempo the taps settled to in the silent bars, BPM. */
+  bpm: number;
+  /** % faster (+) or slower (−) than the click. */
+  drift: number;
+  /** Silent-bar taps that counted. */
+  counted: number;
+}
+
+/** Score a rhythm test. `beats` are when each beat was due (click times,
+ *  then the silent beats continuing the grid), and `taps` are tap times, all
+ *  in ms on one clock. Your own taps along with the click set your offset
+ *  from it, so speaker and touchscreen latency cancel out; the silent taps
+ *  are judged against that offset grid, in order, so drift shows as error
+ *  instead of being snapped to the nearest beat. */
+export function analyseRhythm(beats: number[], taps: number[], interval: number): RhythmAnalysis | null {
+  const syncBeats = beats.slice(RHYTHM_COUNT_IN, RHYTHM_CLICKS);
+  const offsets: number[] = [];
+  for (const b of syncBeats) {
+    const near = taps.filter((t) => Math.abs(t - b) < interval / 2);
+    if (near.length) offsets.push(near.reduce((x, y) => (Math.abs(y - b) < Math.abs(x - b) ? y : x)) - b);
+  }
+  if (offsets.length < 2) return null;
+  offsets.sort((a, b) => a - b);
+  const offset = offsets[Math.floor(offsets.length / 2)];
+
+  const silent = beats.slice(RHYTHM_CLICKS, RHYTHM_CLICKS + RHYTHM_SILENT).map((b) => b + offset);
+  const start = silent[0] - interval / 2;
+  const after = taps.filter((t) => t >= start).slice(0, RHYTHM_SILENT);
+  if (after.length < RHYTHM_SILENT - 2) return null;
+  const errors = after.map((t, i) => t - silent[i]);
+  const errorMs = errors.reduce((sum, e) => sum + Math.abs(e), 0) / errors.length;
+
+  // Least-squares slope of tap time against beat number → tapped interval.
+  const n = after.length;
+  const meanK = (n - 1) / 2;
+  const meanT = after.reduce((a, b) => a + b, 0) / n;
+  let num = 0;
+  let den = 0;
+  after.forEach((t, k) => {
+    num += (k - meanK) * (t - meanT);
+    den += (k - meanK) ** 2;
+  });
+  const tapped = den ? num / den : interval;
+  const bpm = 60000 / tapped;
+  return { errorMs, bpm, drift: (interval / tapped - 1) * 100, counted: n };
 }

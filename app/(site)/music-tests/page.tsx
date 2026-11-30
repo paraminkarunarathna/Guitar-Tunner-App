@@ -8,11 +8,11 @@ import { MUSIC_TESTS, MUSIC_TEST_IDS } from "@/lib/musicTests";
 export const metadata: Metadata = {
   title: "Online Music Tests — Test Your Musical Ear",
   description:
-    "Free online music tests: find out if you have perfect pitch, check whether you are tone deaf, and test your hearing age. Then challenge your friends.",
+    "Free online music tests: perfect pitch, tone deafness, hearing age, vocal range and rhythm. Two minutes each — then challenge your friends.",
   alternates: { canonical: "/music-tests", languages: languageAlternates("/music-tests") },
   openGraph: {
     title: "Music Tests — How Good Are Your Ears?",
-    description: "Perfect pitch, tone deafness and hearing age — three free two-minute tests with a score to share.",
+    description: "Perfect pitch, tone deafness, hearing age, vocal range and rhythm — five free two-minute tests with a score to share."
   },
 };
 
@@ -23,7 +23,7 @@ const MORE = [
   { href: "/daily-challenge", label: "Daily Challenge", text: "Five ear and fretboard questions, the same for everyone each day." },
   { href: "/ear-training", label: "Ear Training", text: "Name intervals and chord types, with a streak to beat." },
   { href: "/rhythm-trainer", label: "Rhythm Trainer", text: "Tap along and see your timing to the millisecond." },
-  { href: "/vocal-pitch-detector", label: "Vocal Range Finder", text: "Sing your lowest and highest notes and see your voice type." },
+  { href: "/vocal-pitch-detector", label: "Vocal Pitch Detector", text: "Sing and see the note and how sharp or flat you are." },
   { href: "/chord-quiz", label: "Chord Quiz", text: "Name the chord from its diagram." },
   { href: "/fretboard-trainer", label: "Fretboard Trainer", text: "How fast can you find a note on the neck?" },
 ];
@@ -43,7 +43,7 @@ export default function MusicTestsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
       <ToolPageLayout
         title="Music Tests"
-        description="Three quick tests of your ears — perfect pitch, tone deafness and hearing age. Each takes about two minutes, runs in your browser, and gives you a score to share."
+        description="Five quick tests of your ears and timing — perfect pitch, tone deafness, hearing age, vocal range and rhythm. Each takes about two minutes and gives you a score to share."
         canonicalPath="/music-tests"
         tool={<TestHub />}
         faqs={[
@@ -69,13 +69,16 @@ export default function MusicTestsPage() {
           },
         ]}
       >
-        <h2>Three Tests, Three Different Skills</h2>
+        <h2>Five Tests, Five Different Skills</h2>
         <p>
           <Link href="/perfect-pitch-test">The perfect pitch test</Link> asks whether you can name a note with nothing to
           compare it to — a rare ability, often estimated at around one person in ten thousand.{" "}
           <Link href="/tone-deaf-test">The tone deaf test</Link> measures how small a change in pitch you can hear, which is the
           skill behind tuning and singing in tune. <Link href="/hearing-age-test">The hearing age test</Link> finds the top of
-          your hearing range, which falls steadily with age and noise.
+          your hearing range, which falls steadily with age and noise.{" "}
+          <Link href="/vocal-range-test">The vocal range test</Link> finds the lowest and highest notes you can sing and the
+          voice type they fit, and <Link href="/rhythm-test">the rhythm test</Link> measures how steadily you keep a beat once
+          the click stops.
         </p>
         <p>
           None of them is a medical test. They are quick, honest checks with the method explained on each page, so you know

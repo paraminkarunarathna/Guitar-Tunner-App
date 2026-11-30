@@ -245,12 +245,12 @@ export function HomepageContent() {
             </h2>
             <p className="text-ink-muted max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
               Find out if you have perfect pitch, whether you&apos;re really tone
-              deaf, and how old your ears sound — then send a friend your score
-              to beat.
+              deaf, how old your ears sound, your vocal range and how steady
+              your timing is — then send a friend your score to beat.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {["/perfect-pitch-test", "/tone-deaf-test", "/hearing-age-test"]
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {["/perfect-pitch-test", "/tone-deaf-test", "/hearing-age-test", "/vocal-range-test", "/rhythm-test"]
               .map((href) => TOOL_PAGES.find((tool) => tool.href === href)!)
               .map((tool) => (
                 <Link

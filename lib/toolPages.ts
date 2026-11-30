@@ -48,6 +48,20 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Tones climb from 8 kHz to 20 kHz. The highest you can hear shows how old your ears sound — with a silent catch trial so nobody can fake it.",
   },
   {
+    href: "/vocal-range-test",
+    label: "Vocal Range Test",
+    tagline: "What's your voice type?",
+    blurb:
+      "Sing your lowest and highest notes into the mic and see your range in notes and octaves — and whether you're closest to a bass, tenor, alto or soprano.",
+  },
+  {
+    href: "/rhythm-test",
+    label: "Rhythm Test",
+    tagline: "Keep the beat, no click",
+    blurb:
+      "Tap along with a click, then keep going when it stops. Your timing in milliseconds — and whether you rush or drag.",
+  },
+  {
     href: "/practice-routine",
     label: "Practice Routine",
     tagline: "Daily plan & streaks",

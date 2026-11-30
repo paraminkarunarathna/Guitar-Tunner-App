@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n/tuner";
 import { TESTS_UI } from "@/lib/i18n/tools/testsUi";
 import { fmt } from "@/lib/i18n/tools/ui";
 import {
-  MUSIC_TEST_IDS,
+  testsFor,
   SITE_URL,
   TEST_PATHS,
   brag,
@@ -170,7 +170,7 @@ export function TestResult({ id, score, best, newBest, vs, onRetry, note, sharea
       <div className="mt-8 border-t border-line pt-6">
         <p className="eyebrow mb-3">{ui.moreTests}</p>
         <div className="flex flex-wrap justify-center gap-2">
-          {MUSIC_TEST_IDS.filter((other) => other !== id).map((other) => (
+          {testsFor(locale).filter((other) => other !== id).map((other) => (
             <Link key={other} href={TEST_PATHS[other][locale]} className={CHIP}>
               {testName(other, locale)}
             </Link>

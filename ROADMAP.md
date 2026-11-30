@@ -1164,3 +1164,26 @@ the routes, hreflang, sitemap alternates, menus and in-test links agree.
 - Native-speaker review of the copy is advised, as for Step 27.
 - Achievements and `/my-progress` remain English-only pages.
 - After deploy: `npm run indexnow -- --since 2026-11-23`.
+
+## Step 31 — Vocal range test and rhythm test  ✅ DONE (2026-12-01)
+
+Two more shareable tests in the music tests family, for "vocal range test"
+and "rhythm test" searches. English only for now.
+
+| Route | What it does |
+|---|---|
+| `/vocal-range-test` | Mic, in the browser. Step 1: lowest note, step 2: highest; a note counts only when held ~450 ms at clarity ≥ 0.8, so a crack or slide does not stretch the range. Result: notes, octaves + semitones, closest voice type (largest overlap with bass…soprano, ties by midpoint). Score travels as `low × 100 + high` (MIDI), so it fits `?s=`; "beating" a friend means a wider range. |
+| `/rhythm-test` | Random 84–126 BPM. 4-beat count-in, tap along 4 beats (sets your personal offset, cancelling speaker/screen latency), then 8 silent beats tapped in order against the continued grid. Score = mean absolute error (ms); also tapped BPM and rushing/dragging %. Taps use `event.timeStamp`; clicks are on the Web Audio clock, mapped once to the event clock. |
+
+- The test registry generalised: each test has `rank` (bigger is better) and
+  `normalize` (validates/clamps share-link scores), plus `translated`.
+  `testsFor(locale)` keeps translated pages from linking English-only tests
+  as if they were translated; shares of English-only tests stay English.
+- Share card score sized to its length; drawn with `Words` so ♯ renders.
+- Achievements: "Test Everything" (all five), "Two Octaves", "Internal
+  Metronome" (≤ 20 ms). Progress page shows both bests.
+- Verified: `tsc`, build, `audit:seo` (386 pages, 0 issues), `audit:links`
+  (0 orphans), scoring simulations (steady 0 ms; +10 ms/beat drift → 45 ms,
+  2 % rushing), Playwright with a fake-mic WAV (A2 then C5 → "A2–C5,
+  Baritone", beats a friend's E2–C4), keyboard-tapped rhythm run, share
+  card, hub, progress, Spanish hub omits English-only tests, no errors.

@@ -32,6 +32,10 @@ export interface AchievementFacts {
   pitchCents: number;
   /** Highest frequency heard in the hearing test, Hz. */
   hearingTop: number;
+  /** Widest vocal range sung, semitones. */
+  vocalSpan: number;
+  /** Best rhythm test error, ms; 0 when never taken. */
+  rhythmMs: number;
 }
 
 export type AchievementGroup = 'Habit' | 'Explore' | 'Skills' | 'Ears' | 'Gear';
@@ -79,10 +83,13 @@ export const ACHIEVEMENTS: Achievement[] = [
 
   // Ears — the music tests
   { id: 'tests-1', title: 'Ear Check', description: 'Take any of the music tests', group: 'Ears', goal: 1, value: (f) => f.testsTaken, href: '/music-tests' },
-  { id: 'tests-3', title: 'Full Hearing', description: 'Take all three music tests', group: 'Ears', goal: 3, value: (f) => f.testsTaken, href: '/music-tests' },
+  { id: 'tests-3', title: 'Full Hearing', description: 'Take three different music tests', group: 'Ears', goal: 3, value: (f) => f.testsTaken, href: '/music-tests' },
   { id: 'pitch-8', title: 'Pitch Memory', description: 'Score 8 or more in the perfect pitch test', group: 'Ears', goal: 8, value: (f) => f.pitchBest, href: '/perfect-pitch-test' },
   { id: 'pitch-12', title: 'Perfect Pitch', description: 'Score 12 out of 12 in the perfect pitch test', group: 'Ears', goal: 12, value: (f) => f.pitchBest, href: '/perfect-pitch-test' },
   { id: 'cents-10', title: 'Fine Tuned', description: 'Hear a pitch change of 10 cents or less', group: 'Ears', goal: 1, value: (f) => (f.pitchCents > 0 && f.pitchCents <= 10 ? 1 : 0), href: '/tone-deaf-test' },
+  { id: 'tests-5', title: 'Test Everything', description: 'Take all five music tests', group: 'Ears', goal: 5, value: (f) => f.testsTaken, href: '/music-tests' },
+  { id: 'vocal-24', title: 'Two Octaves', description: 'Sing a two-octave range in the vocal range test', group: 'Ears', goal: 24, value: (f) => f.vocalSpan, href: '/vocal-range-test' },
+  { id: 'rhythm-20', title: 'Internal Metronome', description: 'Keep the beat within 20 ms in the rhythm test', group: 'Ears', goal: 1, value: (f) => (f.rhythmMs > 0 && f.rhythmMs <= 20 ? 1 : 0), href: '/rhythm-test' },
   { id: 'hearing-17', title: 'Young Ears', description: 'Hear a 17 kHz tone in the hearing age test', group: 'Ears', goal: 17000, value: (f) => f.hearingTop, href: '/hearing-age-test' },
 
   // Gear
