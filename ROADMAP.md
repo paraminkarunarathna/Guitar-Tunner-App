@@ -1223,3 +1223,35 @@ The pattern: people search for specific, simple songs. So:
 - English only. The song list is a starting set of 41; adding songs is a
   data-only change in `lib/easySongs.ts`.
 - After deploy: `npm run indexnow -- --since 2026-12-01`.
+
+## Step 33 — Bing keyword report, chromatic tuner, short descriptions, logo alt  ✅ DONE (2026-12-02)
+
+From Bing Webmaster Tools' keyword report (2026-12-01; the printer keywords
+in it are unrelated market data and were ignored). Tuner keywords by
+impressions: guitar tuner 78.7k, tuner 36.6k, guitar tuner online 10.7k,
+tuner online 2.4k, guitar tuner online free 2.1k, tune guitar 1.6k,
+tuning guitar 1.0k, free online guitar tuner 641, instrument tuner 439.
+
+- **Homepage:** title now leads with the exact top query — "Guitar Tuner
+  Online — Free Chromatic Tuner"; H1 "Free Guitar Tuner Online";
+  description includes "tune your guitar"; new FAQ "How do I tune my guitar
+  online?"; links to the chromatic tuner for other instruments.
+- **`/chromatic-tuner`** for "tuner", "tuner online", "instrument tuner":
+  any note from ~28 Hz to 2.1 kHz, needle/cents/Hz, A4 = 432/440/442/443,
+  and transposed note names for B♭, E♭ and F instruments
+  (`lib/transposition.ts`; checked: concert B♭3 → trumpet C4, E♭4 → alto
+  sax C5, F3 → horn C4). Remembers its settings. In `TOOL_PAGES`.
+- **Short meta descriptions (Bing: 30 pages):** guitar chord descriptions
+  rebuilt (131–160 chars), ukulele chord descriptions likewise, `/contact`
+  rewritten, and 21 translated tuner descriptions (99–119 chars) rewritten
+  to 130–160 with concrete detail. Scan of all 389 sitemap pages: 0 under
+  120 characters.
+- **Logo alt (Bing: 22 pages, re-flagged 12/1):** the navbar logo had alt
+  text but also `aria-hidden="true"`, which Bing appears to treat as no alt.
+  Removed `aria-hidden`; alt is now "GuitarTunePro online guitar tuner logo"
+  (also on /about).
+- Verified: `tsc`, build, `audit:seo` (389 pages, 0 issues), `audit:links`
+  (0 orphans), Playwright with a fake-mic A2: concert reads A2, B♭ mode reads
+  B2 "sounds as concert A2", no overflow at 390 px, no console errors.
+- Note for testing: fake-mic runs need `--autoplay-policy=no-user-gesture-required`
+  and the WAV must exist — a missing file silently gives a silent mic.

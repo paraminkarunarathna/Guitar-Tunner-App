@@ -59,7 +59,7 @@ export default function AboutPage() {
             <div className="w-10 h-10 rounded-xl overflow-hidden">
               <img
                 src="/android-chrome-192x192.png"
-                alt="GuitarTunePro logo"
+                alt="GuitarTunePro online guitar tuner logo"
                 width={192}
                 height={192}
                 decoding="async"

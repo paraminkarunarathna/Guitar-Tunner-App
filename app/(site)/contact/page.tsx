@@ -5,7 +5,7 @@ import { ArrowLeft, Mail, MessageSquare } from "lucide-react";
 export const metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with the GuitarTunePro team for support, feedback, or business inquiries.",
+    "Contact the GuitarTunePro team: report a tuner or chord bug, suggest a tuning or tool, ask about accuracy, or get in touch about partnerships. We read every message.",
   alternates: { canonical: "/contact" },
 };
 
@@ -14,7 +14,7 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: "Contact GuitarTunePro",
-    description: "Get in touch with the GuitarTunePro team for support, feedback, or business inquiries.",
+    description: "Contact the GuitarTunePro team: report a tuner or chord bug, suggest a tuning or tool, ask about accuracy, or get in touch about partnerships. We read every message.",
     url: "https://www.guitartunepro.com/contact",
     mainEntity: {
       "@type": "Organization",

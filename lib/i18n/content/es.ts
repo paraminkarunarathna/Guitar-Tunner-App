@@ -639,7 +639,7 @@ export const es: LanguageContent = {
     "/baritone-ukulele-tuner": {
       metaTitle: "Afinador de ukelele barítono gratis",
       metaDescription:
-        "Afina tu ukelele barítono en Re Sol Si Mi con el micrófono, aquí mismo. Online, gratis y sin descargas.",
+        "Afina tu ukelele barítono en Re Sol Si Mi con el micrófono: las mismas notas que las cuatro cuerdas agudas de la guitarra. Online, gratis y sin descargas.",
       title: "Afinador de ukelele barítono",
       intro:
         "Afina tu ukelele barítono con el micrófono: el afinador ya está configurado en Re Sol Si Mi, como las cuatro cuerdas agudas de la guitarra.",
@@ -858,7 +858,7 @@ export const es: LanguageContent = {
     "/viola-tuner": {
       metaTitle: "Afinador de viola online gratis",
       metaDescription:
-        "Afina tu viola en Do Sol Re La con el micrófono, aquí mismo. Para todos los tamaños, sin descargas. Gratis.",
+        "Afinador de viola online: afina en Do Sol Re La con el micrófono, con la frecuencia exacta de cada cuerda y el Do grave a 130,81 Hz. Gratis y sin descargas.",
       title: "Afinador de viola",
       intro:
         "Afina tu viola con el micrófono: el afinador ya está configurado en Do Sol Re La. Empieza por el La y sigue la aguja.",

@@ -38,9 +38,7 @@ export async function generateMetadata({
   const noteList = chord.notes.map((note) => note.name).join(" – ");
   // The root layout's metadata template appends "| GuitarTunePro".
   const title = `${chord.ascii} Chord — How to Play ${chord.name} on Guitar`;
-  const description = `Learn the ${chord.name} guitar chord. ${chord.voicings.length} voicing${
-    chord.voicings.length === 1 ? "" : "s"
-  } with diagrams and audio. Notes: ${noteList}.`;
+  const description = chordDescription(chord);
 
   return {
     title,
@@ -54,6 +52,20 @@ export async function generateMetadata({
       ? {}
       : { robots: { index: false, follow: true } }),
   };
+}
+
+/** 140–160 characters: what the chord is, how many shapes, where they sit,
+ *  and its notes — specific enough to differ chord to chord, long enough
+ *  that Bing does not flag it as thin. */
+function chordDescription(chord: NonNullable<ReturnType<typeof getChord>>) {
+  const n = chord.voicings.length;
+  const notes = chord.notes.map((note) => note.name).join(" ");
+  const shapes = n === 1 ? `the ${chord.voicings[0].label} shape` : `${n} shapes along the neck`;
+  const base = `How to play ${chord.name} (${chord.root.name} ${chord.quality.name}) on guitar: ${shapes}, with finger diagrams, audio and the notes ${notes}.`;
+  const extra = [" Every shape is checked against chord theory before it is published.", " Every shape is checked against chord theory.", " Checked against chord theory."].find(
+    (e) => base.length + e.length <= 160,
+  );
+  return base + (extra ?? "");
 }
 
 export default async function ChordPage({

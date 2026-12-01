@@ -1027,7 +1027,7 @@ export const fr: LanguageContent = {
     "/viola-tuner": {
       metaTitle: "Accordeur d’alto en ligne gratuit",
       metaDescription:
-        "Accordez votre alto en Do Sol Ré La avec le micro, directement ici. Pour toutes les tailles. En ligne et gratuit.",
+        "Accordeur d’alto en ligne : accordez en Do Sol Ré La avec le micro, avec la fréquence exacte de chaque corde et le Do grave à 130,81 Hz. Gratuit, sans appli.",
       title: "Accordeur d’alto",
       intro:
         "Accordez votre alto avec le micro : l’accordeur est déjà réglé sur Do Sol Ré La. Commencez par le La et suivez l’aiguille.",

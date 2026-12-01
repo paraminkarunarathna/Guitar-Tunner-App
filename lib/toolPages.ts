@@ -244,6 +244,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Sing or hum and see the note, the frequency, and how many cents sharp or flat you are — in real time. Includes a scrolling pitch graph and a vocal range finder.",
   },
   {
+    href: "/chromatic-tuner",
+    label: "Chromatic Tuner",
+    tagline: "Tune any instrument",
+    blurb:
+      "A tuner for any instrument — guitar, violin, sax, trumpet, flute or voice. Needle, cents and Hz, with B♭, E♭ and F modes for transposing instruments.",
+  },
+  {
     href: "/strobe-tuner",
     label: "Strobe Tuner",
     tagline: "Bands stop when in tune",

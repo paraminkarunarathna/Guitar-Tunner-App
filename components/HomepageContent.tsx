@@ -15,6 +15,11 @@ export const faqs = [
       "GuitarTunePro uses an autocorrelation, YIN-inspired pitch detection algorithm analyzing 4096 audio samples at a 48 kHz sample rate. In our own synthesized-signal testing, single-reading error stayed under 5 cents per string in quiet conditions and under about 8 cents worst-case with background noise present — see the full methodology and test data at /accuracy.",
   },
   {
+    question: "How do I tune my guitar online?",
+    answer:
+      "Press Start, allow the microphone, and pick one string at a time, starting with the thickest. The tuner names the note and shows a needle: left of centre is flat, so tighten the string; right is sharp, so loosen it. When the reading turns green the string is in tune. Go through all six strings, then check them once more, because tuning one string slightly changes the tension on the others.",
+  },
+  {
     question: "Does this work on mobile?",
     answer:
       "Yes. The tuner works on iPhone, Android, tablets, laptops, and desktops. Simply allow microphone access when prompted by your browser, and the tuner will detect your guitar's pitch in real time — no cables or adapters needed.",
@@ -27,7 +32,7 @@ export const faqs = [
   {
     question: "What instruments can I tune?",
     answer:
-      "The tuner supports 6-string guitar, 7-string guitar, 12-string guitar, bass guitar (4-string and 5-string), ukulele, baritone ukulele, mandolin, 5-string banjo, violin, viola, and cello. Switch between instruments from the selector below the tuner, or open the dedicated page for your instrument.",
+      "The tuner supports 6-string guitar, 7-string guitar, 12-string guitar, bass guitar (4-string and 5-string), ukulele, baritone ukulele, mandolin, 5-string banjo, violin, viola, and cello. Switch between instruments from the selector below the tuner, or open the dedicated page for your instrument. For wind instruments, voice or anything else, use the chromatic tuner, which names any note and has B♭, E♭ and F modes.",
   },
   {
     question: "Is the tuner completely free?",

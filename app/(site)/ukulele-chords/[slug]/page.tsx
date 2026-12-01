@@ -36,6 +36,17 @@ const describe = (frets: (number | null)[]) =>
     .map((f, i) => `${UKE_STRING_NAMES[i]} string ${f === 0 || f === null ? "open" : `${ordinal(f)} fret`}`)
     .join(" · ");
 
+/** 130–160 characters, specific to the chord, so search engines do not
+ *  flag the page as having a thin description. */
+function ukeDescription(chord: NonNullable<ReturnType<typeof getUkeChord>>, first: string, noteList: string) {
+  const n = chord.voicings.length;
+  const base = `How to play ${chord.name} on ukulele: ${first} in standard GCEA tuning, with ${n} chord diagram${n === 1 ? "" : "s"}, audio and the notes ${noteList}.`;
+  const extra = [" Easiest shape first, plus the baritone ukulele version.", " Easiest shape first, plus baritone.", " Easiest shape first."].find(
+    (e) => base.length + e.length <= 160,
+  );
+  return base + (extra ?? "");
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const chord = getUkeChord((await params).slug);
   if (!chord) return {};
@@ -44,9 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${chord.ascii} Ukulele Chord — How to Play ${chord.name}`;
   return {
     title,
-    description: `How to play ${chord.name} on ukulele (${first} in GCEA tuning), with ${chord.voicings.length} chord diagram${
-      chord.voicings.length === 1 ? "" : "s"
-    }, audio and the notes: ${noteList}.`,
+    description: ukeDescription(chord, first, noteList),
     alternates: { canonical: `/ukulele-chords/${chord.slug}` },
     openGraph: { title: `${chord.ascii} Ukulele Chord`, description: `${chord.name} on ukulele: ${first}. Notes ${noteList}.` },
     // Same policy as the guitar library: everyday chords indexed, the long

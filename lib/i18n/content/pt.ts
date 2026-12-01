@@ -487,7 +487,7 @@ export const pt: LanguageContent = {
     "/open-a-tuner": {
       metaTitle: "Afinador em Lá aberto (Open A) grátis",
       metaDescription:
-        "Afine sua guitarra em Lá aberto (Mi Lá Mi Lá Dó♯ Mi) pelo microfone. Afinação de slide e blues, com frequências exatas.",
+        "Afine sua guitarra em Lá aberto (Mi Lá Mi Lá Dó♯ Mi) pelo microfone. A afinação clássica de slide e blues, com as frequências exatas de cada corda. Grátis.",
       title: "Afinador em Lá aberto (Open A)",
       intro:
         "Afine em Lá aberto pelo microfone: o afinador já está em Mi Lá Mi Lá Dó♯ Mi. Soltas, as cordas tocam Lá maior.",
@@ -527,7 +527,7 @@ export const pt: LanguageContent = {
     "/half-step-down-tuner": {
       metaTitle: "Afinador meio tom abaixo (Mi♭) grátis",
       metaDescription:
-        "Afine sua guitarra meio tom abaixo (Mi♭ Lá♭ Ré♭ Sol♭ Si♭ Mi♭) pelo microfone. Como Hendrix e SRV. Online e grátis.",
+        "Afine sua guitarra meio tom abaixo (Mi♭ Lá♭ Ré♭ Sol♭ Si♭ Mi♭) pelo microfone, como Hendrix e Stevie Ray Vaughan. Cordas mais soltas, som mais grave. Grátis.",
       title: "Afinador meio tom abaixo",
       intro:
         "Afine meio tom abaixo pelo microfone: o afinador já está configurado. Na tela as notas aparecem com sustenidos (Ré♯ Sol♯ Dó♯ Fá♯ Lá♯ Ré♯), que são as mesmas que Mi♭ Lá♭ Ré♭ Sol♭ Si♭ Mi♭.",
@@ -736,7 +736,7 @@ export const pt: LanguageContent = {
     "/ukulele-tuner": {
       metaTitle: "Afinador de ukulele online grátis",
       metaDescription:
-        "Afinador de ukulele online e grátis. Afine em Sol Dó Mi Lá pelo microfone, aqui mesmo. Para soprano, concerto e tenor.",
+        "Afinador de ukulele online e grátis. Afine em Sol Dó Mi Lá pelo microfone, com a frequência de cada corda. Para soprano, concerto e tenor, sem baixar nada.",
       title: "Afinador de ukulele",
       intro:
         "Afine seu ukulele em Sol Dó Mi Lá pelo microfone. O afinador já está configurado para ukulele: toque em Ativar microfone e toque uma corda.",
@@ -779,7 +779,7 @@ export const pt: LanguageContent = {
     "/baritone-ukulele-tuner": {
       metaTitle: "Afinador de ukulele barítono grátis",
       metaDescription:
-        "Afine seu ukulele barítono em Ré Sol Si Mi pelo microfone, aqui mesmo. Online, grátis e sem baixar nada.",
+        "Afine seu ukulele barítono em Ré Sol Si Mi pelo microfone: as mesmas notas das quatro cordas agudas do violão. Online, grátis e sem baixar nenhum app.",
       title: "Afinador de ukulele barítono",
       intro:
         "Afine seu ukulele barítono pelo microfone: o afinador já está em Ré Sol Si Mi, como as quatro cordas agudas do violão.",
@@ -821,7 +821,7 @@ export const pt: LanguageContent = {
     "/7-string-guitar-tuner": {
       metaTitle: "Afinador de guitarra de 7 cordas grátis",
       metaDescription:
-        "Afine sua guitarra ou violão de 7 cordas (Si Mi Lá Ré Sol Si Mi) pelo microfone, com o Si grave. Online e grátis.",
+        "Afine sua guitarra ou violão de 7 cordas (Si Mi Lá Ré Sol Si Mi) pelo microfone, incluindo o Si grave a 61,74 Hz. Online, grátis e sem baixar nenhum app.",
       title: "Afinador de guitarra de 7 cordas",
       intro:
         "Afine sua guitarra de 7 cordas pelo microfone: o afinador já está em Si Mi Lá Ré Sol Si Mi.",
@@ -904,7 +904,7 @@ export const pt: LanguageContent = {
     "/mandolin-tuner": {
       metaTitle: "Afinador de bandolim online grátis",
       metaDescription:
-        "Afine seu bandolim em Sol Ré Lá Mi pelo microfone: as oito cordas, par por par. Online, grátis e sem baixar nada.",
+        "Afine seu bandolim em Sol Ré Lá Mi pelo microfone: as oito cordas, par por par, como um violino. Com a frequência de cada par. Online, grátis e sem app.",
       title: "Afinador de bandolim",
       intro:
         "Afine seu bandolim pelo microfone: o afinador já está em Sol Ré Lá Mi. Afine cada corda do par separadamente.",
@@ -1036,7 +1036,7 @@ export const pt: LanguageContent = {
     "/viola-tuner": {
       metaTitle: "Afinador de viola de arco online grátis",
       metaDescription:
-        "Afine sua viola de arco em Dó Sol Ré Lá pelo microfone, aqui mesmo. Para todos os tamanhos. Online e grátis.",
+        "Afinador de viola de arco online: afine em Dó Sol Ré Lá pelo microfone, com a frequência exata de cada corda e o Dó grave a 130,81 Hz. Grátis e sem app.",
       title: "Afinador de viola de arco",
       intro:
         "Afine sua viola de arco pelo microfone: o afinador já está em Dó Sol Ré Lá. Comece pelo Lá e siga o ponteiro.",

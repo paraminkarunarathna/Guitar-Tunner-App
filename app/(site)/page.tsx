@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { languageAlternates } from "@/lib/i18n/pages";
 import { ProfessionalTuner } from '@/components/Tuner/ProfessionalTuner';
 import { HomepageContent, faqs } from '@/components/HomepageContent';
@@ -7,17 +8,17 @@ export const metadata: Metadata = {
   // The root layout's title template only applies to CHILD segments, and this
   // page shares the root segment with it — so the brand must be spelled out
   // here. Every other page omits it and lets the template append it.
-  title: "Free Online Chromatic Guitar Tuner | GuitarTunePro",
+  title: "Guitar Tuner Online — Free Chromatic Tuner | GuitarTunePro",
   description:
-    "Free online guitar tuner — tune with your microphone, no app download. Chromatic tuner with Standard, Drop D, Open G, and 10+ tuning presets.",
+    "Free guitar tuner online: tune your guitar with your microphone in seconds, no app needed. Standard, Drop D, Open G and 20+ tunings, plus bass and ukulele.",
   alternates: {
     canonical: "/",
     languages: languageAlternates("/"),
   },
   openGraph: {
-    title: "Free Online Chromatic Guitar Tuner | GuitarTunePro",
+    title: "Guitar Tuner Online — Free Chromatic Tuner | GuitarTunePro",
     description:
-      "Free online guitar tuner — tune with your microphone, no app download. Chromatic tuner with Standard, Drop D, Open G, and 10+ tuning presets.",
+      "Free guitar tuner online: tune your guitar with your microphone in seconds, no app needed. Standard, Drop D, Open G and 20+ tunings, plus bass and ukulele.",
     type: "website",
     url: "https://www.guitartunepro.com",
     siteName: "GuitarTunePro",
@@ -81,11 +82,12 @@ export default function Home() {
             the tuner's note readout, which renders as an em-dash when idle. */}
         <header className="w-full max-w-5xl px-4 sm:px-6 pt-8 pb-2 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-            Free Online Guitar Tuner
+            Free Guitar Tuner Online
           </h1>
           <p className="mt-2 text-ink-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Tune by microphone in your browser, using a chromatic pitch
-            detector. No app, no signup. Works for guitar, bass, ukulele, and more.
+            Tune your guitar by microphone, right in your browser. No app, no
+            signup. Works for guitar, bass, ukulele — and any instrument with the{" "}
+            <Link href="/chromatic-tuner" className="text-brass hover:text-brass-hover">chromatic tuner</Link>.
           </p>
         </header>
         <ProfessionalTuner />

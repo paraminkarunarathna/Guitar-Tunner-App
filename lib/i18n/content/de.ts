@@ -300,7 +300,7 @@ export const de: LanguageContent = {
     "/open-g-tuner": {
       metaTitle: "Open-G-Stimmung – Stimmgerät online",
       metaDescription:
-        "Stimme deine Gitarre in Open G (D G D G H D) per Mikrofon. Die Slide- und Bluesstimmung, mit den genauen Frequenzen.",
+        "Stimme deine Gitarre in Open G (D G D G H D) per Mikrofon – die Slide- und Bluesstimmung von Keith Richards, mit den genauen Frequenzen. Kostenlos.",
       title: "Open-G-Stimmung",
       intro:
         "Stimme in Open G per Mikrofon: Das Stimmgerät ist bereits auf D G D G H D eingestellt. Leer angeschlagen klingt die Gitarre als G-Dur-Akkord.",
@@ -428,7 +428,7 @@ export const de: LanguageContent = {
     "/open-c-tuner": {
       metaTitle: "Open-C-Stimmung – Stimmgerät online",
       metaDescription:
-        "Stimme deine Gitarre in Open C (C G C G C E) per Mikrofon. Die tiefste offene Stimmung, mit den genauen Frequenzen.",
+        "Stimme deine Gitarre in Open C (C G C G C E) per Mikrofon. Die tiefste offene Stimmung für volle, offene Akkorde, mit den genauen Frequenzen. Kostenlos.",
       title: "Open-C-Stimmung",
       intro:
         "Stimme in Open C per Mikrofon: Das Stimmgerät ist bereits auf C G C G C E eingestellt. Leer klingt die Gitarre als sehr tiefer C-Dur-Akkord.",
@@ -478,7 +478,7 @@ export const de: LanguageContent = {
     "/open-a-tuner": {
       metaTitle: "Open-A-Stimmung – Stimmgerät online",
       metaDescription:
-        "Stimme deine Gitarre in Open A (E A E A C♯ E) per Mikrofon. Slide- und Bluesstimmung, mit den genauen Frequenzen.",
+        "Stimme deine Gitarre in Open A (E A E A Cis E) per Mikrofon. Die klassische Slide- und Bluesstimmung, mit den genauen Frequenzen jeder Saite. Kostenlos.",
       title: "Open-A-Stimmung",
       intro:
         "Stimme in Open A per Mikrofon: Das Stimmgerät ist bereits auf E A E A Cis E eingestellt. Leer klingt die Gitarre als A-Dur-Akkord.",
@@ -638,7 +638,7 @@ export const de: LanguageContent = {
     "/bass-tuner": {
       metaTitle: "Bass stimmen – Online-Stimmgerät gratis",
       metaDescription:
-        "Kostenloses Online-Stimmgerät für E-Bass. Stimme deinen 4-Saiter (E A D G) per Mikrofon, bis zum tiefen E bei 41 Hz.",
+        "Kostenloses Online-Stimmgerät für E-Bass. Stimme deinen 4-Saiter (E A D G) per Mikrofon, bis zum tiefen E bei 41,2 Hz – ohne App, direkt im Browser.",
       title: "Bass stimmen",
       intro:
         "Stimme deinen 4-saitigen Bass (E A D G) per Mikrofon. Das Stimmgerät ist bereits auf Bass eingestellt: Mikrofon starten und eine Saite anschlagen.",
@@ -723,7 +723,7 @@ export const de: LanguageContent = {
     "/ukulele-tuner": {
       metaTitle: "Ukulele stimmen – Online-Stimmgerät gratis",
       metaDescription:
-        "Kostenloses Online-Stimmgerät für Ukulele. Stimme auf G C E A per Mikrofon, direkt hier. Für Sopran, Konzert und Tenor.",
+        "Kostenloses Online-Stimmgerät für Ukulele. Stimme auf G C E A per Mikrofon, mit der Frequenz jeder Saite. Für Sopran, Konzert und Tenor – ohne App.",
       title: "Ukulele stimmen",
       intro:
         "Stimme deine Ukulele auf G C E A per Mikrofon. Das Stimmgerät ist bereits auf Ukulele eingestellt: Mikrofon starten und eine Saite anschlagen.",
@@ -765,7 +765,7 @@ export const de: LanguageContent = {
     "/baritone-ukulele-tuner": {
       metaTitle: "Bariton-Ukulele stimmen – Stimmgerät",
       metaDescription:
-        "Stimme deine Bariton-Ukulele auf D G H E per Mikrofon, direkt hier. Online, kostenlos und ohne Download.",
+        "Stimme deine Bariton-Ukulele auf D G H E per Mikrofon – dieselben Töne wie die vier hohen Gitarrensaiten. Online, kostenlos und ohne Download einer App.",
       title: "Bariton-Ukulele stimmen",
       intro:
         "Stimme deine Bariton-Ukulele per Mikrofon: Das Stimmgerät ist bereits auf D G H E eingestellt – wie die vier hohen Gitarrensaiten.",
@@ -806,7 +806,7 @@ export const de: LanguageContent = {
     "/7-string-guitar-tuner": {
       metaTitle: "7-saitige Gitarre stimmen – Stimmgerät",
       metaDescription:
-        "Stimme deine 7-saitige Gitarre (H E A D G H E) per Mikrofon, inklusive tiefem H. Online, kostenlos und ohne Download.",
+        "Stimme deine 7-saitige Gitarre (H E A D G H E) per Mikrofon, inklusive tiefem H bei 61,74 Hz. Online, kostenlos und ohne Download einer App.",
       title: "7-saitige Gitarre stimmen",
       intro:
         "Stimme deine 7-Saiter per Mikrofon: Das Stimmgerät ist bereits auf H E A D G H E eingestellt.",
@@ -888,7 +888,7 @@ export const de: LanguageContent = {
     "/mandolin-tuner": {
       metaTitle: "Mandoline stimmen – Online-Stimmgerät",
       metaDescription:
-        "Stimme deine Mandoline auf G D A E per Mikrofon: alle acht Saiten, Paar für Paar. Online, kostenlos und ohne Download.",
+        "Stimme deine Mandoline auf G D A E per Mikrofon: alle acht Saiten, Paar für Paar, wie bei der Geige. Mit Frequenzen, online, kostenlos und ohne Download.",
       title: "Mandoline stimmen",
       intro:
         "Stimme deine Mandoline per Mikrofon: Das Stimmgerät ist bereits auf G D A E eingestellt. Stimme jede Saite eines Paares einzeln.",
@@ -931,7 +931,7 @@ export const de: LanguageContent = {
     "/banjo-tuner": {
       metaTitle: "Banjo stimmen – Online-Stimmgerät gratis",
       metaDescription:
-        "Stimme dein 5-saitiges Banjo in Open G (G D G H D) per Mikrofon, inklusive kurzer fünfter Saite. Online und kostenlos.",
+        "Stimme dein 5-saitiges Banjo in Open G (G D G H D) per Mikrofon, inklusive der kurzen fünften Saite, mit den genauen Frequenzen. Online und kostenlos.",
       title: "Banjo stimmen",
       intro:
         "Stimme dein 5-saitiges Banjo per Mikrofon: Das Stimmgerät ist bereits auf Open G (G D G H D) mit hoher fünfter Saite eingestellt.",
@@ -1020,7 +1020,7 @@ export const de: LanguageContent = {
     "/viola-tuner": {
       metaTitle: "Bratsche stimmen – Online-Stimmgerät",
       metaDescription:
-        "Stimme deine Bratsche auf C G D A per Mikrofon, direkt hier. Für alle Größen. Online und kostenlos.",
+        "Online-Stimmgerät für Bratsche: Stimme auf C G D A per Mikrofon, mit der genauen Frequenz jeder Saite und dem tiefen C bei 130,81 Hz. Kostenlos, ohne App.",
       title: "Bratsche stimmen",
       intro:
         "Stimme deine Bratsche per Mikrofon: Das Stimmgerät ist bereits auf C G D A eingestellt. Fang mit dem A an und folge der Nadel.",
@@ -1067,7 +1067,7 @@ export const de: LanguageContent = {
     "/cello-tuner": {
       metaTitle: "Cello stimmen – Online-Stimmgerät gratis",
       metaDescription:
-        "Stimme dein Cello auf C G D A per Mikrofon, inklusive tiefem C bei 65,41 Hz. Online, kostenlos und ohne Download.",
+        "Stimme dein Cello auf C G D A per Mikrofon, inklusive tiefem C bei 65,41 Hz, mit der Frequenz jeder Saite. Online, kostenlos und ohne Download einer App.",
       title: "Cello stimmen",
       intro:
         "Stimme dein Cello per Mikrofon: Das Stimmgerät ist bereits auf C G D A eingestellt. Fang mit dem A an und folge der Nadel.",
