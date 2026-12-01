@@ -83,6 +83,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Build a gig or rehearsal setlist with key, BPM, capo and tuning for every song — see where you have to retune, group songs to avoid it, then print or share it.",
   },
   {
+    href: "/chord-changes",
+    label: "One-Minute Chord Changes",
+    tagline: "Switch chords faster",
+    blurb:
+      "Pick two chords and switch between them for a minute. Beat your best for each pair, watch it climb, and challenge a friend to match it.",
+  },
+  {
     href: "/chord-quiz",
     label: "Chord Quiz",
     tagline: "Name the shape",
@@ -277,6 +284,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
     tagline: "When to change strings",
     blurb:
       "Find out how long your strings should last from how much you play, track every guitar you own, and add a calendar reminder for the next change.",
+  },
+  {
+    href: "/guitar-size-calculator",
+    label: "Guitar Size Calculator",
+    tagline: "What size for a child?",
+    blurb:
+      "Enter a height or age and get the right guitar size — 1/4, 1/2, 3/4, 7/8 or full — for acoustic, classical or electric, with a full size chart.",
   },
   {
     href: "/fret-calculator",

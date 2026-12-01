@@ -36,6 +36,8 @@ export interface AchievementFacts {
   vocalSpan: number;
   /** Best rhythm test error, ms; 0 when never taken. */
   rhythmMs: number;
+  /** Most chord changes in a minute, any pair. */
+  changesBest: number;
 }
 
 export type AchievementGroup = 'Habit' | 'Explore' | 'Skills' | 'Ears' | 'Gear';
@@ -78,6 +80,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'fret-15', title: 'Neck Navigator', description: 'A streak of 15 in the fretboard trainer', group: 'Skills', goal: 15, value: (f) => f.fretBest, href: '/fretboard-trainer' },
   { id: 'quiz-10', title: 'Chord Spotter', description: 'A streak of 10 in the chord quiz', group: 'Skills', goal: 10, value: (f) => f.quizBest, href: '/chord-quiz' },
   { id: 'rhythm-90', title: 'In the Pocket', description: 'Score 90 or more in the rhythm trainer', group: 'Skills', goal: 90, value: (f) => f.rhythmBest, href: '/rhythm-trainer' },
+  { id: 'changes-30', title: 'Smooth Switcher', description: 'Make 30 chord changes in one minute', group: 'Skills', goal: 30, value: (f) => f.changesBest, href: '/chord-changes' },
+  { id: 'changes-60', title: 'One Per Second', description: 'Make 60 chord changes in one minute', group: 'Skills', goal: 60, value: (f) => f.changesBest, href: '/chord-changes' },
   { id: 'speed-120', title: 'Up to Speed', description: 'Hold 120 BPM in the speed trainer', group: 'Skills', goal: 120, value: (f) => f.speedTop, href: '/speed-trainer' },
   { id: 'speed-180', title: 'Shredder', description: 'Hold 180 BPM in the speed trainer', group: 'Skills', goal: 180, value: (f) => f.speedTop, href: '/speed-trainer' },
 

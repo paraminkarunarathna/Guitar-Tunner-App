@@ -11,6 +11,7 @@ import { RHYTHMS } from "@/lib/rhythms";
 import { evaluateAchievements, loadSeen, nextAchievement, saveSeen, type AchievementState } from "@/lib/achievements";
 import { loadSpeed } from "@/lib/music/speedTrainer";
 import { loadGuitars } from "@/lib/stringLife";
+import { bestAnyPair, loadChanges } from "@/lib/chordChanges";
 import { MUSIC_TESTS, MUSIC_TEST_IDS, loadResults as loadTestResults, unpackRange, verdictFor } from "@/lib/musicTests";
 import {
   clearProgress,
@@ -79,6 +80,7 @@ function snapshot() {
     hearingTop: tests["hearing-age"]?.best ?? 0,
     vocalSpan: tests["vocal-range"] ? unpackRange(tests["vocal-range"].best)?.span ?? 0 : 0,
     rhythmMs: tests.rhythm?.best ?? 0,
+    changesBest: bestAnyPair(loadChanges()),
   });
   return {
     achievements,

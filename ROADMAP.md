@@ -1255,3 +1255,18 @@ tuning guitar 1.0k, free online guitar tuner 641, instrument tuner 439.
   B2 "sounds as concert A2", no overflow at 390 px, no console errors.
 - Note for testing: fake-mic runs need `--autoplay-policy=no-user-gesture-required`
   and the WAV must exist — a missing file silently gives a silent mic.
+
+## Step 34 — Guitar size calculator and one-minute chord changes  ✅ DONE (2026-12-02)
+
+| Route | What it does |
+|---|---|
+| `/guitar-size-calculator` | Height (cm or ft/in) or age → 1/4, 1/2, 3/4, 7/8 or full size, with typical length and scale, per type (acoustic/classical/electric — electrics move to full size a step earlier). Under 100 cm / age 4 suggests a ukulele. Server-rendered size chart from the same data (`lib/guitarSize.ts`). For "guitar size chart" / "what size guitar for a child" searches. |
+| `/chord-changes` | The one-minute changes drill: any two of 21 open chords with diagrams, 3-click count-in and end click on the audio clock, tap pad or Space to count, correct the count before saving. Best and history per pair (`gtp-chord-changes`, merged by the progress backup), sparkline, starter pairs with "next up", challenge links (`?pair=G~C&vs=32`) with a beat-your-friend result. Logs a practice day. |
+
+- Achievements "Smooth Switcher" (30/min) and "One Per Second" (60/min).
+- Verified: `tsc`, build, `audit:seo` (391 pages, 0 issues), `audit:links`
+  (0 orphans), unit checks (size bands, electric step, ukulele fallback,
+  pair parsing, backup merge, every chord in the library), Playwright at
+  390 px (158 cm → 7/8 acoustic / full electric, 5′2″ conversion, age 3 →
+  ukulele; challenge banner, 33 taps → corrected to 32 → beat friend's 25,
+  share link, storage, achievement), no console errors.

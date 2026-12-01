@@ -11,6 +11,7 @@
 
 import { mergeGuitars, sanitizeGuitars } from './stringLife';
 import { TESTS_STORAGE_KEY, mergeResults, sanitizeResults } from './musicTests';
+import { CHANGES_STORAGE_KEY, mergeChanges, sanitizeChanges } from './chordChanges';
 
 export const BACKUP_APP = 'guitartunepro';
 export const BACKUP_VERSION = 1;
@@ -176,6 +177,8 @@ const MERGERS: Record<string, Merger> = {
   },
   [TESTS_STORAGE_KEY]: (l, i) =>
     json(mergeResults(sanitizeResults(parse(l)), sanitizeResults(parse(i)))),
+  [CHANGES_STORAGE_KEY]: (l, i) =>
+    json(mergeChanges(sanitizeChanges(parse(l)), sanitizeChanges(parse(i)))),
   'gtp-achievements': (l, i) => {
     const a = parse<{ seen?: string[] }>(l)?.seen ?? [];
     const b = parse<{ seen?: string[] }>(i)?.seen ?? [];
