@@ -5,6 +5,7 @@ import Script from "next/script";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HideOnEmbed } from "@/components/HideOnEmbed";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CHROME_TEXT, localizedMenus } from "@/lib/i18n/chrome";
@@ -123,13 +124,10 @@ export function RootShell({
           </HideOnEmbed>
         </div>
         </ThemeProvider>
+        {/* Ads only on content pages — not on embeds, utility screens or
+            anything noindex. See components/AdSenseScript. */}
         <HideOnEmbed>
-          <Script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3345965156522280"
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
+          <AdSenseScript />
         </HideOnEmbed>
         <HideOnEmbed>
           <ServiceWorkerRegistrar />

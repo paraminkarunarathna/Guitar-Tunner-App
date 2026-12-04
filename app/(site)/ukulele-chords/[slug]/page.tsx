@@ -7,8 +7,10 @@ import { ChordPlayer } from "@/components/Chords/ChordPlayer";
 import { keysContaining } from "@/lib/chords/theory";
 import { getChord as getGuitarChord } from "@/lib/chords";
 import { PROGRESSIONS } from "@/lib/chords/numeralProgressions";
+import { builtSentence, songsUsing, stepByStep } from "@/lib/chords/insights";
 import {
   UKE_CHORDS,
+  UKE_OPEN_MIDI,
   UKE_STRING_NAMES,
   baritoneShape,
   getUkeChord,
@@ -19,6 +21,7 @@ import {
 } from "@/lib/ukulele/chords";
 
 const SITE_URL = "https://www.guitartunepro.com";
+const UKE_LABELS = ["4th string (G)", "3rd string (C)", "2nd string (E)", "1st string (A)"];
 
 export const dynamicParams = false;
 
@@ -77,6 +80,8 @@ export default async function UkuleleChordPage({ params }: Props) {
   const guitar = getGuitarChord(chord.slug);
   const baritone = baritoneShape(chord);
   const first = chord.voicings[0];
+  const steps = guitar ? stepByStep(guitar, first.frets, UKE_OPEN_MIDI, UKE_LABELS) : [];
+  const songs = songsUsing(chord.ascii);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -138,6 +143,44 @@ export default async function UkuleleChordPage({ params }: Props) {
             notes the chord must contain and checked against them before it is published.
           </p>
         </section>
+
+        {guitar && (
+          <section className="mt-12" aria-labelledby="built-heading">
+            <h2 id="built-heading" className="text-xl font-bold text-ink mb-4">
+              How {chord.name} Is Built, String by String
+            </h2>
+            <p className="text-ink-muted leading-relaxed">{builtSentence(guitar)}</p>
+            <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-ink-muted leading-relaxed">
+              {steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="mt-3 text-sm text-ink-subtle">
+              Ukulele strings are listed top to bottom as you hold it: G, C, E, A. In standard tuning the G string is high
+              (reentrant), so the lowest note is usually on the C string.
+            </p>
+          </section>
+        )}
+
+        {songs.length > 0 && (
+          <section className="mt-12" aria-labelledby="uke-songs-heading">
+            <h2 id="uke-songs-heading" className="text-xl font-bold text-ink mb-4">
+              Songs With {chord.name}
+            </h2>
+            <ul className="space-y-1.5 text-ink-muted">
+              {songs.map((song) => (
+                <li key={song.slug}>
+                  <strong className="text-ink">{song.title}</strong> — {song.artist}{" "}
+                  <span className="text-ink-subtle">({song.chords.join(" ")})</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-ink-subtle">
+              Chord names are the same on ukulele and guitar, so these charts work on either. Ignore any capo the guitar chart
+              mentions, or retune by ear to the recording.
+            </p>
+          </section>
+        )}
 
         <section className="mt-12" aria-labelledby="notes-heading">
           <h2 id="notes-heading" className="text-xl font-bold text-ink mb-4">Notes in {chord.name}</h2>

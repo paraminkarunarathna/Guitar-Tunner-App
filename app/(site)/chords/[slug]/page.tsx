@@ -14,6 +14,14 @@ import {
   parentChord,
 } from "@/lib/chords";
 import { isChordIndexed } from "@/lib/chords/curation";
+import { OPEN_STRING_MIDI } from "@/lib/chords";
+import {
+  GUITAR_STRING_LABELS,
+  builtSentence,
+  capoShortcuts,
+  songsUsing,
+  stepByStep,
+} from "@/lib/chords/insights";
 import { PROGRESSIONS } from "@/lib/chords/numeralProgressions";
 
 const SITE_URL = "https://www.guitartunepro.com";
@@ -89,6 +97,9 @@ export default async function ChordPage({
     ).values(),
   ].slice(0, 3);
   const twins = sameNotesAs(chord);
+  const steps = stepByStep(chord, chord.voicings[0].frets, OPEN_STRING_MIDI, GUITAR_STRING_LABELS);
+  const capos = capoShortcuts(chord);
+  const songs = songsUsing(chord.ascii);
   const parent = parentChord(chord);
 
   const breadcrumbJsonLd = {
@@ -215,6 +226,82 @@ export default async function ChordPage({
             <span className="font-mono">0</span> means play it open.
           </p>
         </section>
+
+        {/* Built, step by step, capo, songs — computed per chord. */}
+        <section className="mt-12" aria-labelledby="built-heading">
+          <h2 id="built-heading" className="text-xl font-bold text-ink mb-4">
+            How {chord.name} Is Built
+          </h2>
+          <p className="text-ink-muted leading-relaxed">{builtSentence(chord)}</p>
+          <p className="mt-3 text-ink-muted leading-relaxed">
+            Any shape that sounds only these notes is a {chord.name} chord, in any order and octave — which is why the shapes
+            above look so different but share a name.
+          </p>
+        </section>
+
+        <section className="mt-12" aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="text-xl font-bold text-ink mb-4">
+            {chord.name} Step by Step ({chord.voicings[0].label})
+          </h2>
+          <ol className="list-decimal space-y-1.5 pl-5 text-ink-muted leading-relaxed">
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <p className="mt-3 text-sm text-ink-subtle">
+            Strum from the lowest played string. If a note is missing, play the strings one at a time to find it.
+          </p>
+        </section>
+
+        {capos.length > 0 && (
+          <section className="mt-12" aria-labelledby="capo-heading">
+            <h2 id="capo-heading" className="text-xl font-bold text-ink mb-4">
+              Easier Way: Play {chord.name} With a Capo
+            </h2>
+            <p className="text-ink-muted leading-relaxed mb-3">
+              {chord.name} has no open shape, but a capo turns an easy open chord into it. Put the capo at the fret shown and
+              play the open shape as usual:
+            </p>
+            <ul className="space-y-1.5 text-ink-muted">
+              {capos.map(({ shape, capo }) => (
+                <li key={shape.slug}>
+                  <Link href={`/chords/${shape.slug}`} className="font-semibold text-brass hover:text-brass-hover">
+                    {shape.name} shape
+                  </Link>{" "}
+                  with a capo on fret {capo} = {chord.name}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-ink-subtle">
+              Use this when the rest of the song suits that shape too — the{" "}
+              <Link href="/capo-calculator" className="text-brass hover:text-brass-hover">capo calculator</Link> finds the best
+              fret for a whole song.
+            </p>
+          </section>
+        )}
+
+        {songs.length > 0 && (
+          <section className="mt-12" aria-labelledby="songs-heading">
+            <h2 id="songs-heading" className="text-xl font-bold text-ink mb-4">
+              Songs That Use {chord.name}
+            </h2>
+            <ul className="space-y-1.5 text-ink-muted">
+              {songs.map((song) => (
+                <li key={song.slug}>
+                  <strong className="text-ink">{song.title}</strong> — {song.artist}{" "}
+                  <span className="text-ink-subtle">
+                    ({song.chords.join(" ")}
+                    {song.capo ? `, capo ${song.capo}` : ""})
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-ink-subtle">
+              Find every song you can play with the chords you know in the{" "}
+              <Link href="/easy-guitar-songs" className="text-brass hover:text-brass-hover">easy song finder</Link>.
+            </p>
+          </section>
+        )}
 
         {/* Where the chord lives musically — computed per chord, so this
             section says something different on every page. */}

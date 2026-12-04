@@ -1270,3 +1270,51 @@ tuning guitar 1.0k, free online guitar tuner 641, instrument tuner 439.
   390 px (158 cm → 7/8 acoustic / full electric, 5′2″ conversion, age 3 →
   ukulele; challenge banner, 33 taps → corrected to 32 → beat friend's 25,
   share link, storage, achievement), no console errors.
+
+## Step 35 — AdSense "low value content": investigation and fixes  ✅ DONE (2026-12-05)
+
+AdSense kept rejecting with "low value content". Crawled every page (sitemap
+plus non-sitemap routes) and counted the words of server-rendered main
+content, i.e. what a reviewer or crawler sees without running the tools.
+
+### Findings
+
+1. **Ads on screens with no content.** The AdSense script loaded site-wide,
+   including `/embed/tuner` (24 words), 404s (30), `/offline`, `/share/*`,
+   `/my-progress`, print sheets and ~90 noindex long-tail chord pages.
+   Policy forbids ads on such screens.
+2. **~130 thin, templated chord pages** (guitar median 275 words, ukulele
+   256) — a third of the index, near-identical apart from the chord name.
+3. `/contact` was 113 words.
+
+### Fixes
+
+- **`components/AdSenseScript.tsx`** replaces the global script: loads only
+  on indexable content pages; never on `/embed`, `/offline`, `/share`,
+  `/my-progress`, individual print sheets, or anything with a `noindex`
+  robots meta (404s, long-tail chords). On client-side navigation to such a
+  page it sets `adsbygoogle.pauseAdRequests = 1`.
+- **Chord pages** gained sections computed per chord (`lib/chords/insights.ts`):
+  how it is built (each interval named, with semitones), the main shape
+  string by string with the note each string sounds (in the chord's own
+  spelling), capo shortcuts for chords with no open shape (C♯ = C shape,
+  capo 1), and songs from the song finder that use it. Ukulele pages got the
+  built/string-by-string and songs sections. Guitar chord median 275 → 447
+  words; ukulele 256 → 350.
+- **`/contact`**: troubleshooting (mic permission, jumpy readings,
+  browsers, privacy) and what to include in a bug report.
+- **Homepage**: dated "What's New" section (`lib/whatsNew.ts`) and the
+  featured tools grid refreshed with the song finder, chord changes,
+  chromatic tuner and size calculator.
+- Result: pages under 300 words 130 → 8, and those 8 (utility screens and
+  print sheets) carry no ads.
+- Verified: build, `audit:seo`, `audit:links`, Playwright: ads script
+  present on content pages, absent/paused on the excluded ones, paused on
+  client navigation into a noindex page.
+
+### For the owner
+
+- Request a new AdSense review only after this is deployed and recrawled
+  (give it 1–2 weeks); repeated quick re-requests tend to be refused again.
+- In AdSense → Sites, check "Policy center" for the exact flag, and keep
+  Auto ads on so placements follow these rules.

@@ -88,6 +88,66 @@ export default function ContactPage() {
             </a>
           </div>
         </div>
+
+        <section className="mt-14" aria-labelledby="quick-fixes">
+          <h2 id="quick-fixes" className="text-2xl font-bold text-ink mb-4">
+            Quick Fixes Before You Write
+          </h2>
+          <p className="text-ink-muted leading-relaxed mb-6">
+            Most messages we get are about the microphone. These answers solve the majority of them in under a minute.
+          </p>
+          <div className="space-y-5 text-ink-muted leading-relaxed">
+            <div>
+              <h3 className="font-semibold text-ink">The tuner shows nothing</h3>
+              <p>
+                Check that the browser has permission to use the microphone — look for a microphone or lock icon in the address
+                bar — and that no other app (a video call, a recorder) is holding it. On iPhone and iPad, Safari must be allowed
+                microphone access in Settings. Then reload the page and press Start again.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">The reading jumps around</h3>
+              <p>
+                Play one string at a time and let it ring rather than picking hard; the first fraction of a second of a pluck
+                is always sharp. Background noise, fans and nearby speakers also confuse any tuner. Laptop microphones near a
+                fan are the worst case — hold the guitar closer.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">Which browsers work?</h3>
+              <p>
+                Recent versions of Chrome, Safari, Edge and Firefox on desktop, Android and iOS. Everything runs in the
+                browser; there is nothing to install. How we test accuracy is documented on the{" "}
+                <Link href="/accuracy" className="text-brass hover:text-brass-hover">accuracy page</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">Is my audio recorded?</h3>
+              <p>
+                No. Sound from the microphone is analysed on your device and never uploaded or stored. The details are in our{" "}
+                <Link href="/privacy-policy" className="text-brass hover:text-brass-hover">privacy policy</Link>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="bug-report">
+          <h2 id="bug-report" className="text-2xl font-bold text-ink mb-4">
+            Reporting a Bug or a Wrong Chord
+          </h2>
+          <p className="text-ink-muted leading-relaxed mb-3">So we can reproduce it quickly, please include:</p>
+          <ul className="list-disc space-y-1.5 pl-5 text-ink-muted">
+            <li>the page address (copy it from the address bar);</li>
+            <li>your device and browser, for example &quot;iPhone 15, Safari&quot; or &quot;Windows laptop, Chrome&quot;;</li>
+            <li>what you expected and what happened instead — for a tuner, the note and the reading you saw;</li>
+            <li>for a chord, scale or song chart, which shape or chord you think is wrong and why.</li>
+          </ul>
+          <p className="mt-4 text-ink-muted leading-relaxed">
+            Every chord shape on the site is checked automatically against chord theory before it is published, so a report
+            of a wrong chord gets looked at carefully — it usually means a better voicing exists, and we add it. Suggestions
+            for new tunings, instruments and tools are just as welcome.
+          </p>
+        </section>
       </div>
     </div>
   );

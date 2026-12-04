@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TUNER_PAGES } from "@/lib/tunerPages";
 import { INSTRUMENT_PAGES } from "@/lib/instrumentPages";
 import { TOOL_PAGES } from "@/lib/toolPages";
+import { WHATS_NEW, formatNewsDate } from "@/lib/whatsNew";
 
 export const faqs = [
   {
@@ -46,6 +47,42 @@ export function HomepageContent() {
     <div className="w-full bg-transparent relative">
       {/* Section Divider Decorative Line */}
       <div className="w-full h-px bg-linear-to-r from-transparent via-line to-transparent" />
+
+      {/* What's new — dated, from lib/whatsNew.ts */}
+      <section className="max-w-5xl mx-auto px-6 pt-16 relative" aria-labelledby="new-heading">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-brass uppercase tracking-widest mb-3 border border-brass/25 bg-brass/5 px-4 py-1.5 rounded-full">
+              Updated {formatNewsDate(WHATS_NEW[0].date)}
+            </div>
+            <h2 id="new-heading" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              What&apos;s New
+            </h2>
+          </div>
+          <p className="text-sm text-ink-muted max-w-md">
+            New tools land every few weeks. Everything is free and runs in your browser.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {WHATS_NEW.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="group flex h-full flex-col rounded-2xl border border-line bg-surface-sunken/20 p-5 hover:border-brass/40 hover:bg-brass/5 transition-smooth"
+              >
+                <time dateTime={item.date} className="text-2xs font-bold uppercase tracking-widest text-ink-subtle">
+                  {formatNewsDate(item.date)}
+                </time>
+                <h3 className="mt-1.5 font-bold text-lg text-ink group-hover:text-brass-hover transition-colors">{item.title}</h3>
+                <p className="mt-1.5 flex-1 text-xs text-ink-muted leading-relaxed">{item.text}</p>
+                <span className="mt-3 text-xs font-bold text-brass group-hover:translate-x-1 transition-transform duration-300">
+                  Try it →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* About Section */}
       <section className="max-w-5xl mx-auto px-6 py-20 sm:py-28 relative">
@@ -199,22 +236,22 @@ export function HomepageContent() {
             More Than a Tuner
           </h2>
           <p className="text-ink-muted max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            A daily practice plan with a streak to keep, scales on the whole
-            neck, strumming you can play along with, and a transposer for any
-            song — all free, all in your browser.
+            Songs you can play with the chords you know, a one-minute drill to
+            make changes smooth, a daily practice plan with a streak to keep,
+            and a tuner for every instrument — all free, all in your browser.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
             "/beginner-guitar-course",
+            "/easy-guitar-songs",
+            "/chord-changes",
             "/daily-challenge",
             "/practice-routine",
             "/scales",
             "/strumming-patterns",
-            "/ear-training",
-            "/speed-trainer",
-            "/string-change-tracker",
-            "/chord-quiz",
+            "/chromatic-tuner",
+            "/guitar-size-calculator",
           ].map((href) => TOOL_PAGES.find((tool) => tool.href === href)!).map((tool) => (
             <Link
               key={tool.href}
