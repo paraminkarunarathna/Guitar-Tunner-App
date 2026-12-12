@@ -68,13 +68,31 @@ export async function generateMetadata({
 function chordDescription(chord: NonNullable<ReturnType<typeof getChord>>) {
   const n = chord.voicings.length;
   const notes = chord.notes.map((note) => note.name).join(" ");
-  const shapes = n === 1 ? `the ${chord.voicings[0].label} shape` : `${n} shapes along the neck`;
+  const shapes = n === 1 ? `one shape (${chord.voicings[0].label})` : `${n} shapes along the neck`;
   const base = `How to play ${chord.name} (${chord.root.name} ${chord.quality.name}) on guitar: ${shapes}, with finger diagrams, audio and the notes ${notes}.`;
-  const extra = [" Every shape is checked against chord theory before it is published.", " Every shape is checked against chord theory.", " Checked against chord theory."].find(
-    (e) => base.length + e.length <= 160,
-  );
-  return base + (extra ?? "");
+  return base + fill(base, DESCRIPTION_ENDINGS);
 }
+
+/** Endings, longest first: the longest that keeps the description within
+ *  160 characters is used, so every page lands close to Bing's 150–160. */
+const DESCRIPTION_ENDINGS = [
+  " Every shape is checked against chord theory before it is published.",
+  " Every shape here is checked against chord theory before publishing.",
+  " Each shape here is checked against chord theory before publishing.",
+  " Every shape here is checked against chord theory first.",
+  " Every shape is checked against chord theory first.",
+  " Every shape here is checked against chord theory.",
+  " Every shape is checked against chord theory.",
+  " Each shape is checked against chord theory.",
+  " Shapes checked against chord theory.",
+  " Checked against chord theory.",
+  " Checked against music theory.",
+  " Checked against theory.",
+  " Theory-checked shape.",
+  " Theory-checked.",
+];
+
+const fill = (base: string, endings: string[]) => endings.find((e) => base.length + e.length <= 160) ?? "";
 
 export default async function ChordPage({
   params,

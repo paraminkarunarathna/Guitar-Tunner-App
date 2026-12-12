@@ -44,9 +44,18 @@ const describe = (frets: (number | null)[]) =>
 function ukeDescription(chord: NonNullable<ReturnType<typeof getUkeChord>>, first: string, noteList: string) {
   const n = chord.voicings.length;
   const base = `How to play ${chord.name} on ukulele: ${first} in standard GCEA tuning, with ${n} chord diagram${n === 1 ? "" : "s"}, audio and the notes ${noteList}.`;
-  const extra = [" Easiest shape first, plus the baritone ukulele version.", " Easiest shape first, plus baritone.", " Easiest shape first."].find(
-    (e) => base.length + e.length <= 160,
-  );
+  // Longest ending that keeps it within 160, so pages land near 150–160.
+  const extra = [
+    " Easiest shape first, plus the baritone ukulele version.",
+    " Easiest shape first, plus the baritone version.",
+    " Easiest shape first, plus baritone ukulele.",
+    " The easiest shape comes first, plus baritone.",
+    " Easiest shape first, plus baritone.",
+    " The easiest shape comes first.",
+    " Easiest shape first, with audio.",
+    " Easiest shape first.",
+    " Easiest first.",
+  ].find((e) => base.length + e.length <= 160);
   return base + (extra ?? "");
 }
 

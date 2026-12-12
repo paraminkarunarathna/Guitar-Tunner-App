@@ -1318,3 +1318,13 @@ content, i.e. what a reviewer or crawler sees without running the tools.
   (give it 1–2 weeks); repeated quick re-requests tend to be refused again.
 - In AdSense → Sites, check "Policy center" for the exact flag, and keep
   Auto ads on so placements follow these rules.
+
+## Step 36 — Chord descriptions to 150–160 characters  ✅ DONE (2026-12-12)
+
+Bing re-listed 26 chord pages for short descriptions on 2026-12-12. The live
+pages already had 147–159 characters (the report trails the crawl), but two
+things were worth fixing: single-shape chords read "the Barre, A shape
+shape", and some were just under Bing's suggested 150. Descriptions now pick
+the longest of a set of endings that keeps them ≤ 160, giving guitar chords
+154–160 and ukulele chords 153–160, with "one shape (Barre, A shape)" for
+single-voicing chords. Resubmitted via IndexNow.
