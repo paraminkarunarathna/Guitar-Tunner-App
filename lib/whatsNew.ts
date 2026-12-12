@@ -11,6 +11,18 @@ export interface WhatsNewItem {
 
 export const WHATS_NEW: WhatsNewItem[] = [
   {
+    date: "2026-12-12",
+    href: "/tab-maker",
+    title: "Guitar tab maker",
+    text: "Write tab by clicking strings and typing frets, hear it played back, then copy, print or share it.",
+  },
+  {
+    date: "2026-12-12",
+    href: "/delay-time-calculator",
+    title: "Delay time calculator",
+    text: "Any tempo to milliseconds for quarter, dotted-eighth and triplet delays — with tap tempo.",
+  },
+  {
     date: "2026-12-02",
     href: "/chord-changes",
     title: "One-minute chord changes",

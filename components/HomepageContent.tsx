@@ -64,7 +64,7 @@ export function HomepageContent() {
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {WHATS_NEW.map((item) => (
+          {WHATS_NEW.slice(0, 6).map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}

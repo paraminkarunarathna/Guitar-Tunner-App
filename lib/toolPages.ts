@@ -139,6 +139,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Tap the frets you are holding and find out what chord it is — in standard or any alternate tuning, with slash chords and inversions named correctly.",
   },
   {
+    href: "/tab-maker",
+    label: "Tab Maker",
+    tagline: "Write & share guitar tab",
+    blurb:
+      "Click a string, type the fret, and build a tab. Hear it played back, then copy it as text, print it, or share it as a link — in any tuning.",
+  },
+  {
     href: "/chord-transposer",
     label: "Chord Transposer",
     tagline: "Change a song's key",
@@ -221,6 +228,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
     tagline: "A metronome that speeds up",
     blurb:
       "Start at a tempo you can play cleanly and let the click climb a few BPM every few bars — with gap-click drills and your best tempo saved for every exercise.",
+  },
+  {
+    href: "/delay-time-calculator",
+    label: "Delay Time Calculator",
+    tagline: "BPM to milliseconds",
+    blurb:
+      "Turn a tempo into delay times for every note value — quarter, dotted eighth, triplet — in milliseconds and Hz, with tap tempo.",
   },
   {
     href: "/tone-generator",

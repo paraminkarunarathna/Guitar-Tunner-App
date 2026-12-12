@@ -1328,3 +1328,18 @@ shape", and some were just under Bing's suggested 150. Descriptions now pick
 the longest of a set of endings that keeps them ≤ 160, giving guitar chords
 154–160 and ukulele chords 153–160, with "one shape (Barre, A shape)" for
 single-voicing chords. Resubmitted via IndexNow.
+
+## Step 37 — Guitar tab maker and delay time calculator  ✅ DONE (2026-12-12)
+
+| Route | What it does |
+|---|---|
+| `/tab-maker` | Tab editor: click a string, type the fret (two quick digits = 10+), Space/arrows to move, `|` for a bar line; touch keypad with h p / \ b r ~ x. Any of the 16 six-string tunings (labels and playback follow it). Playback at a chosen BPM (each column an eighth), live plain-text tab wrapped to 72 chars, copy, .txt download, print (text only), share link with the tab in the URL fragment (nothing uploaded), autosaved draft. Logic in `lib/tabMaker.ts` (render, encode/decode round-trip tested). |
+| `/delay-time-calculator` | BPM (typed, slider, tap tempo, `?bpm=`) → ms and Hz for 1/1 … 1/32, straight, dotted and triplet; click to copy; dotted eighth highlighted. Server-rendered table for 60–180 BPM and the tempo-independent delays (slapback, doubling, pre-delay). `lib/music/delayTime.ts`. |
+
+- Both in `TOOL_PAGES` and the homepage What's New (now capped at six).
+- Grid cells' accessible names include the string number, since "e" and
+  "E" read the same to a screen reader.
+- Verified: `tsc`, build, `audit:seo` (393 pages, 0 issues), `audit:links`,
+  Playwright at 390 px (typed tab renders correctly, playback highlight,
+  share link reopens identical tab, draft restored, print shows only the
+  tab; 120 BPM → 250 / 375 / 167 ms; tap tempo), no console errors.
