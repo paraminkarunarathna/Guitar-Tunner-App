@@ -209,6 +209,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Name the note at a fret or find a note on a string. Short quizzes with streaks, answer times, and accuracy tracked for each string.",
   },
   {
+    href: "/note-reading-trainer",
+    label: "Note Reading Trainer",
+    tagline: "Treble, bass & alto clef",
+    blurb:
+      "Name notes on the staff as fast as you can — treble, bass or alto clef, with ledger lines and accidentals. The notes you miss come back more often.",
+  },
+  {
     href: "/ear-training",
     label: "Ear Training",
     tagline: "Intervals & chords",
@@ -228,6 +235,13 @@ export const TOOL_PAGES: ToolPageEntry[] = [
     tagline: "Play-along trainer",
     blurb:
       "Twelve strumming patterns from four downs to sixteenth-note funk, strummed over real chords at any tempo with every stroke highlighted as it lands.",
+  },
+  {
+    href: "/drum-machine",
+    label: "Drum Machine",
+    tagline: "Make a beat online",
+    blurb:
+      "A 16-step beat maker with kick, snare, hats, toms and more. Genre presets, swing and tempo — practise to it or share your beat as a link.",
   },
   {
     href: "/metronome",

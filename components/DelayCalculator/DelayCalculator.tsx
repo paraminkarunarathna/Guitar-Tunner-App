@@ -91,7 +91,7 @@ export function DelayCalculator() {
               value={bpm}
               onChange={(e) => setBpm(Number(e.target.value))}
               aria-label="Tempo slider"
-              className="w-full accent-[var(--brass)]"
+              className="w-full accent-brass"
             />
           </div>
         </div>

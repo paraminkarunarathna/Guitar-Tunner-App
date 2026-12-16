@@ -1360,3 +1360,17 @@ Verified: `tsc`, build, `audit:seo` (398 pages, 0 issues), `audit:links`
 (0 orphans), unit checks (no voicing off the keyboard; trumpet/alto/horn
 conversions), Playwright at 390 px (B♭7 2nd inversion F A♭ B♭ D, URL state,
 audio, auto spelling, articles render, no overflow, no console errors).
+
+## Step 39 — Online drum machine and note reading trainer  ✅ DONE (2026-12-16)
+
+| Route | What it does |
+|---|---|
+| `/drum-machine` | 9 synthesised voices (`lib/drumSynth.ts`: swept sines for kick/toms, filtered noise for snare/clap/hats, squares for cowbell), 16-step grid on the shared lookahead scheduler, swing (delays off-beat sixteenths), 40–220 BPM, 16/12/8-step loops, per-row mute, volume, 10 genre presets (rock, pop, four-on-the-floor, hip-hop, funk, reggae one drop, bossa, shuffle, metal, waltz), autosave and share links (`#beat=bpm-swing-steps-hexmasks`). Page lists every preset as a drum chart. |
+| `/note-reading-trainer` | 20-note rounds on treble, bass or alto clef, three levels (staff, ledger lines, accidentals), SVG staff with ledger lines and stems, A–G keyboard answers, plays the note, tracks streak/speed and per-note misses (`gtp-note-reading`) — misses weight the next picks. `lib/noteReading.ts`. |
+
+- Fixed slider accents: `accent-[var(--brass)]` was not a real token; now
+  `accent-brass` (also on the delay calculator).
+- Verified: `tsc`, build, `audit:seo` (400 pages, 0 issues), `audit:links`
+  (0 orphans), preset/encoding checks, Playwright at 390 px (presets,
+  playhead, edit → share link reopens identical beat; full note-reading
+  round, clef switch), no console errors.

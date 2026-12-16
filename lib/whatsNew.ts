@@ -12,6 +12,18 @@ export interface WhatsNewItem {
 export const WHATS_NEW: WhatsNewItem[] = [
   {
     date: "2026-12-16",
+    href: "/drum-machine",
+    title: "Online drum machine",
+    text: "Program a beat on a 16-step grid with genre presets and swing, then practise to it or share it.",
+  },
+  {
+    date: "2026-12-16",
+    href: "/note-reading-trainer",
+    title: "Note reading trainer",
+    text: "Flashcards for treble, bass and alto clef that bring back the notes you miss.",
+  },
+  {
+    date: "2026-12-16",
     href: "/piano-chords",
     title: "Piano chords",
     text: "Every chord in every key on an interactive keyboard, with inversions, fingering and audio.",
