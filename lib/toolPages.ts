@@ -118,6 +118,20 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Strike a virtual tuning fork — A 440, 442, 432, high E, C 523 or C 256 — and hear it ring and fade the way a steel fork does.",
   },
   {
+    href: "/piano-chords",
+    label: "Piano Chords",
+    tagline: "Every chord on a keyboard",
+    blurb:
+      "Any chord in any key on an interactive keyboard — with inversions, fingering, the notes spelled correctly, and audio.",
+  },
+  {
+    href: "/transposition-chart",
+    label: "Transposition Chart",
+    tagline: "Concert pitch ↔ B♭, E♭, F",
+    blurb:
+      "Convert notes and chords between concert pitch and trumpet, clarinet, sax and horn parts, in either direction, with full charts.",
+  },
+  {
     href: "/chords",
     label: "Chord Library",
     tagline: "Diagrams & audio",

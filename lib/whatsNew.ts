@@ -11,6 +11,18 @@ export interface WhatsNewItem {
 
 export const WHATS_NEW: WhatsNewItem[] = [
   {
+    date: "2026-12-16",
+    href: "/piano-chords",
+    title: "Piano chords",
+    text: "Every chord in every key on an interactive keyboard, with inversions, fingering and audio.",
+  },
+  {
+    date: "2026-12-16",
+    href: "/transposition-chart",
+    title: "Transposition chart for band instruments",
+    text: "Concert pitch to trumpet, clarinet, sax and horn parts and back — notes, chords and keys.",
+  },
+  {
     date: "2026-12-12",
     href: "/tab-maker",
     title: "Guitar tab maker",

@@ -6,7 +6,8 @@ export type ArticleCategory =
   | "Getting Started"
   | "Playing & Practice"
   | "Alternate Tunings"
-  | "Maintenance & Setup";
+  | "Maintenance & Setup"
+  | "Other Instruments";
 
 export interface ArticleMeta {
   slug: string;
@@ -230,6 +231,33 @@ export const ARTICLES: ArticleMeta[] = [
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
   },
+  {
+    slug: "how-to-tune-a-violin",
+    title: "How to Tune a Violin: A Beginner's Guide",
+    description: "Fine tuners for small changes, pegs for big ones: tune G D A E safely with a tuner or by perfect fifths.",
+    category: "Other Instruments",
+    readingTime: 8,
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+  },
+  {
+    slug: "how-to-tune-a-ukulele",
+    title: "How to Tune a Ukulele (G C E A) Step by Step",
+    description: "Standard G C E A tuning, why the G string is high, low-G, tuning by ear, and keeping new strings in tune.",
+    category: "Other Instruments",
+    readingTime: 7,
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+  },
+  {
+    slug: "transposing-instruments-explained",
+    title: "Transposing Instruments Explained",
+    description: "Why a trumpet's C sounds as a B♭: concert pitch, B♭, E♭ and F instruments, and how to transpose for them.",
+    category: "Other Instruments",
+    readingTime: 8,
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+  },
 ];
 
 export const ARTICLE_CATEGORIES: {
@@ -240,6 +268,7 @@ export const ARTICLE_CATEGORIES: {
   { label: "Playing & Practice", color: "amber" },
   { label: "Alternate Tunings", color: "violet" },
   { label: "Maintenance & Setup", color: "emerald" },
+  { label: "Other Instruments", color: "violet" },
 ];
 
 export const articlesInCategory = (category: ArticleCategory) =>

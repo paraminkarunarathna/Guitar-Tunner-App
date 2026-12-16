@@ -1343,3 +1343,20 @@ single-voicing chords. Resubmitted via IndexNow.
   Playwright at 390 px (typed tab renders correctly, playback highlight,
   share link reopens identical tab, draft restored, print shows only the
   tab; 120 BPM → 250 / 375 / 167 ms; tap tempo), no console errors.
+
+## Step 38 — Beyond guitar: piano chords, transposition chart, three articles  ✅ DONE (2026-12-16)
+
+| Route | What it does |
+|---|---|
+| `/piano-chords` | Any of 156 chords (12 roots × 13 types) on a three-octave SVG keyboard, notes spelled by the same theory engine as the guitar library (C♯ = C♯ E♯ G♯). Inversions (sorted by pitch; high ones dropped an octave to stay on the keys), right/left-hand fingering, formula, block-chord and arpeggio audio, `?chord=` links. Server-rendered chart of 8 common types × 12 roots (scrolls on phones). `lib/pianoChords.ts`. |
+| `/transposition-chart` | Notes or chord symbols between concert pitch and 16 instruments (B♭ trumpet/clarinet/tenor sax, E♭ alto/bari sax, F horn, A clarinet, piccolo, guitar…), either direction. Auto spelling guesses the key and spells in the transposed key (concert Am → F♯m for alto, not G♭m). Note chart, key chart and instrument table server-rendered. `lib/music/transposingInstruments.ts`. |
+
+Articles, new category "Other Instruments": How to Tune a Violin, How to Tune
+a Ukulele, Transposing Instruments Explained — each linked to the matching
+tools. All checked: string notes and frequencies, fret-matching steps,
+transposition intervals.
+
+Verified: `tsc`, build, `audit:seo` (398 pages, 0 issues), `audit:links`
+(0 orphans), unit checks (no voicing off the keyboard; trumpet/alto/horn
+conversions), Playwright at 390 px (B♭7 2nd inversion F A♭ B♭ D, URL state,
+audio, auto spelling, articles render, no overflow, no console errors).
