@@ -118,6 +118,20 @@ export const TOOL_PAGES: ToolPageEntry[] = [
       "Strike a virtual tuning fork — A 440, 442, 432, high E, C 523 or C 256 — and hear it ring and fade the way a steel fork does.",
   },
   {
+    href: "/online-piano",
+    label: "Online Piano",
+    tagline: "Play with your keyboard",
+    blurb:
+      "A playable virtual piano: mouse, touch or computer keyboard, with a sustain pedal, note labels, octave shift, and record and play back.",
+  },
+  {
+    href: "/key-signatures",
+    label: "Key Signatures",
+    tagline: "Every key, with a quiz",
+    blurb:
+      "All 15 major and minor key signatures on treble and bass clef, with each key's scale, relative minor and chords — and a quiz to learn them.",
+  },
+  {
     href: "/piano-chords",
     label: "Piano Chords",
     tagline: "Every chord on a keyboard",

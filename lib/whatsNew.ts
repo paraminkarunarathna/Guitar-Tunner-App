@@ -12,6 +12,18 @@ export interface WhatsNewItem {
 export const WHATS_NEW: WhatsNewItem[] = [
   {
     date: "2026-12-16",
+    href: "/online-piano",
+    title: "Online piano",
+    text: "Play a virtual piano with your mouse, touchscreen or computer keyboard — sustain pedal and recording included.",
+  },
+  {
+    date: "2026-12-16",
+    href: "/key-signatures",
+    title: "Key signatures chart and quiz",
+    text: "Every major and minor key signature on treble and bass clef, with scales, chords and a quiz.",
+  },
+  {
+    date: "2026-12-16",
     href: "/drum-machine",
     title: "Online drum machine",
     text: "Program a beat on a 16-step grid with genre presets and swing, then practise to it or share it.",

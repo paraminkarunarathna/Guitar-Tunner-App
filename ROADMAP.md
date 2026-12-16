@@ -1374,3 +1374,15 @@ audio, auto spelling, articles render, no overflow, no console errors).
   (0 orphans), preset/encoding checks, Playwright at 390 px (presets,
   playhead, edit → share link reopens identical beat; full note-reading
   round, clef switch), no console errors.
+
+## Step 40 — Online piano and key signatures  ✅ DONE (2026-12-16)
+
+| Route | What it does |
+|---|---|
+| `/online-piano` | Three-octave playable piano (shift C1–C5 bases): mouse/touch with glissando, computer keyboard (Z–M + S D G H J lower octave, Q–P + number row upper), Space = sustain pedal, labels (notes / keyboard keys / none), volume, record and play back with timing. Synth voice in `lib/pianoSynth.ts` (stretched partials, register-dependent decay, hammer thump, release on key-up unless sustained). |
+| `/key-signatures` | Explore all 15 major keys (sharp and flat sides) on treble and bass staves (`KeyStaff`, server-renderable SVG with engraving-standard accidental positions), signature notes, major and relative natural-minor scales with playback, diatonic chords; quiz mode (name the major or minor key, streak saved). Server-rendered chart of all 15 signatures and a key table. `lib/keySignatures.ts` — every scale checked to step W-W-H-W-W-W-H, relative minors verified. |
+
+Verified: `tsc`, build, `audit:seo` (402 pages, 0 issues), `audit:links`
+(0 orphans), Playwright at 390 px (Z C B → C3 E3 G3, release, record 3 →
+playback, octave shift, key labels; A♭ major scale, quiz, 15 chart cards),
+no console errors.
